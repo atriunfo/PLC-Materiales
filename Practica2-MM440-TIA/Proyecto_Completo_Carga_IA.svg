@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1040" width="1200" height="1040" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Proyecto completo: banco MM440 con carga e IA</title>
+  <defs>
+    <marker id="fn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3557"/></marker>
+    <marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d06a12"/></marker>
+    <marker id="ft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b7f7f"/></marker>
+    <style>
+      .tc { fill:#1d3557; font-size:13px; text-anchor:middle; }
+      .sc { fill:#3d5a73; font-size:11.5px; text-anchor:middle; }
+      .s  { fill:#3d5a73; font-size:11.5px; }
+      .b  { font-weight:700; }
+      .tit { font-size:15px; font-weight:700; }
+      .exis { fill:#eef2f6; stroke:#1d3557; stroke-width:1.8; }
+      .carga { fill:#fff1e3; stroke:#d06a12; stroke-width:1.8; }
+      .ia { fill:#e3f4f4; stroke:#0b7f7f; stroke-width:1.8; }
+      .ln { stroke:#1d3557; stroke-width:2; fill:none; }
+      .lo { stroke:#d06a12; stroke-width:2.4; fill:none; }
+      .lt { stroke:#0b7f7f; stroke-width:2.4; fill:none; }
+      .no { fill:#c25a0a; }
+      .ni { fill:#0b7f7f; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1040" fill="#ffffff"/>
+  <rect width="1200" height="58" fill="#1d3557"/>
+  <text x="30" y="37" fill="#ffffff" font-size="22" font-weight="700">Proyecto completo: banco MM440 con carga e IA</text>
+  <text x="1170" y="35" fill="#f4a261" font-size="13" text-anchor="end">Práctica 2 · vista general</text>
+
+  <!-- Leyenda -->
+  <rect x="30" y="74" width="16" height="16" rx="3" class="exis"/><text class="s" x="52" y="87">existente (Práctica 2)</text>
+  <rect x="200" y="74" width="16" height="16" rx="3" class="carga"/><text class="s" x="222" y="87">nuevo: carga</text>
+  <rect x="330" y="74" width="16" height="16" rx="3" class="ia"/><text class="s" x="352" y="87">nuevo: IA</text>
+
+  <!-- ===== Fila 1: PC, switch, HMI ===== -->
+  <rect class="ia" x="40" y="110" width="260" height="175" rx="10"/>
+  <text class="tc tit" x="170" y="136">PC de análisis (IA)</text>
+  <text class="sc" x="170" y="154">ia_banco.py (Python)</text>
+  <g class="s" font-size="12">
+    <text x="58" y="182">• lee DB_IA 10 veces por segundo</text>
+    <text x="58" y="202">• aprende lo normal para cada carga</text>
+    <text x="58" y="222">• avisa anomalías con un código</text>
+    <text x="58" y="242">• estima par y potencia</text>
+    <text x="58" y="262">• envía el latido al PLC</text>
+  </g>
+
+  <rect class="exis" x="470" y="172" width="160" height="40" rx="6"/>
+  <text class="tc b" x="550" y="197">Switch Ethernet</text>
+
+  <rect class="exis" x="900" y="110" width="260" height="175" rx="10"/>
+  <text class="tc tit" x="1030" y="136">TP700 Comfort</text>
+  <text class="sc" x="1030" y="154">pantalla Motor_Principal</text>
+  <g class="s" font-size="12">
+    <text x="918" y="182">• RPM reales y solicitadas</text>
+    <text x="918" y="202">• origen POT / HMI, marcha, giro</text>
+    <text x="918" y="222" class="no">• corriente y % de carga</text>
+    <text x="918" y="242" class="ni">• par estimado</text>
+    <text x="918" y="262" class="ni">• estado de la IA y código</text>
+  </g>
+
+  <line class="lt" x1="300" y1="192" x2="470" y2="192"/>
+  <text class="sc" x="385" y="184" fill="#0b7f7f">Ethernet · PUT/GET</text>
+  <line class="ln" x1="630" y1="192" x2="900" y2="192"/>
+  <text class="sc" x="765" y="184">Ethernet</text>
+  <line class="ln" x1="550" y1="212" x2="550" y2="330"/>
+  <text class="s" x="558" y="276">Ethernet</text>
+
+  <!-- ===== Fila 2: operador, PLC, carga ===== -->
+  <rect class="exis" x="40" y="340" width="260" height="210" rx="10"/>
+  <text class="tc tit" x="170" y="366">Mando del operador</text>
+  <g class="s" font-size="12">
+    <text x="58" y="396">• Marcha I0.4 · Paro NC I0.5</text>
+    <text x="58" y="418">• Giro I0.6 · Reset I0.7</text>
+    <text x="58" y="440">• Potenciómetro → IW64</text>
+    <text x="58" y="470">El paro físico siempre manda,</text>
+    <text x="58" y="488">con o sin IA y con o sin carga.</text>
+  </g>
+  <line class="ln" x1="300" y1="445" x2="396" y2="445" marker-end="url(#fn)"/>
+
+  <rect class="exis" x="400" y="330" width="400" height="230" rx="10"/>
+  <text class="tc tit" x="600" y="355" font-size="17">S7-1214C</text>
+  <rect x="420" y="368" width="170" height="50" rx="6" fill="#ffffff" stroke="#1d3557" stroke-width="1.4"/>
+  <text class="tc b" x="505" y="389" font-size="12.5">FB_MM440</text>
+  <text class="sc" x="505" y="406" font-size="10.5">mando (sin cambios)</text>
+  <rect x="610" y="368" width="170" height="50" rx="6" fill="#ffffff" stroke="#0b7f7f" stroke-width="1.6"/>
+  <text class="tc b" x="695" y="389" font-size="12.5" fill="#0b7f7f">FB_IA_Enlace</text>
+  <text class="sc" x="695" y="406" font-size="10.5">latido y copia a DB_IA</text>
+  <rect x="420" y="428" width="170" height="50" rx="6" fill="#ffffff" stroke="#1d3557" stroke-width="1.4"/>
+  <text class="tc b" x="505" y="449" font-size="12.5">DB_HMI · DB_Ajustes</text>
+  <text class="sc" x="505" y="466" font-size="10.5">referencia, PPR, HSC_OK</text>
+  <rect x="610" y="428" width="170" height="50" rx="6" fill="#ffffff" stroke="#0b7f7f" stroke-width="1.6"/>
+  <text class="tc b" x="695" y="449" font-size="12.5" fill="#0b7f7f">DB_IA</text>
+  <text class="sc" x="695" y="466" font-size="10.5"><tspan class="no">+ Nivel_Carga, Corriente</tspan></text>
+  <g font-size="11">
+    <text x="420" y="502" fill="#3d5a73">Entradas: I0.0 HSC · I0.4–I0.7 · I1.0–I1.1 · <tspan class="no">I1.2–I1.5 carga</tspan></text>
+    <text x="420" y="520" fill="#3d5a73">Analógicas: IW64 pot · <tspan class="no">IW66 corriente (AOUT1)</tspan></text>
+    <text x="420" y="538" fill="#3d5a73">Salidas: Q0.0–Q0.2 · QW112 (sin cambios)</text>
+  </g>
+
+  <rect class="carga" x="900" y="330" width="260" height="230" rx="10"/>
+  <text class="tc tit" x="1030" y="356">Carga: generador DC</text>
+  <g class="s" font-size="12">
+    <text x="918" y="384">Caja de resistencias:</text>
+    <text x="918" y="404">• S1–S4 + R1–R4, pasos de 25 %</text>
+    <text x="918" y="424">• F1 · Q1 bipolar · amperímetro · V</text>
+    <text x="918" y="452">Contactos auxiliares de S1–S4:</text>
+    <text x="918" y="472">• van a I1.2–I1.5 del PLC</text>
+    <text x="918" y="492">• circuito de 24 V del PLC,</text>
+    <text x="930" y="510">separado del de potencia</text>
+    <text x="918" y="538">Cambiar pasos con el motor detenido</text>
+  </g>
+  <line class="lo" x1="900" y1="445" x2="804" y2="445" marker-end="url(#fo)"/>
+  <text class="sc" x="852" y="437" fill="#c25a0a">I1.2–I1.5</text>
+
+  <!-- ===== Fila 3: potencia y eje ===== -->
+  <rect class="exis" x="40" y="620" width="215" height="150" rx="10"/>
+  <text class="tc tit" x="147" y="646">MM440</text>
+  <g font-size="11.5" fill="#3d5a73">
+    <text x="56" y="672">5, 6, 7 ← Q0.0, Q0.1, Q0.2</text>
+    <text x="56" y="692">3/4 ← QW112 (0–10 V)</text>
+    <text x="56" y="712">DOUT1/2 → I1.0, I1.1</text>
+    <text x="56" y="736" class="no">AOUT1 12/13 → IW66</text>
+    <text x="56" y="754" class="no">(P0771 = 27, 500 Ω)</text>
+  </g>
+
+  <!-- Cables PLC ↔ MM440 -->
+  <polyline class="ln" points="480,560 480,600 200,600 200,616" marker-end="url(#fn)"/>
+  <polyline class="ln" points="150,620 150,585 455,585 455,564" marker-end="url(#fn)"/>
+  <polyline class="lo" points="100,620 100,570 430,570 430,564" marker-end="url(#fo)"/>
+  <text class="s" x="492" y="574" fill="#c25a0a">IW66 ← corriente (AOUT1)</text>
+  <text class="s" x="492" y="589">I1.0, I1.1 ← Listo, SinFalla</text>
+  <text class="s" x="492" y="604">Q0.0–Q0.2, QW112 → MM440</text>
+
+  <!-- Motor, acoplamiento, generador, encoder -->
+  <line class="ln" x1="255" y1="685" x2="320" y2="685"/>
+  <line class="ln" x1="255" y1="695" x2="320" y2="695"/>
+  <line class="ln" x1="255" y1="705" x2="320" y2="705"/>
+  <text class="sc" x="287" y="678">U V W</text>
+  <rect class="exis" x="320" y="655" width="150" height="80" rx="10"/>
+  <text class="tc tit" x="395" y="690">M 3~</text>
+  <text class="sc" x="395" y="710">1 HP · 1750 rpm</text>
+  <rect x="470" y="689" width="100" height="12" fill="#8d9aa6"/>
+  <rect x="505" y="680" width="30" height="30" rx="3" fill="#f4a261" stroke="#1d3557" stroke-width="1.2"/>
+  <rect x="493" y="670" width="54" height="50" rx="5" fill="none" stroke="#d06a12" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text class="sc" x="520" y="740">acoplamiento</text>
+  <text class="sc" x="520" y="754">con guarda</text>
+  <rect class="carga" x="570" y="655" width="150" height="80" rx="10"/>
+  <text class="tc tit" x="645" y="690" fill="#c25a0a">G =</text>
+  <text class="sc" x="645" y="710">generador DC</text>
+  <rect x="720" y="691" width="25" height="8" fill="#8d9aa6"/>
+  <rect class="exis" x="745" y="672" width="62" height="46" rx="6"/>
+  <text class="tc b" x="776" y="699" font-size="11">Encoder</text>
+  <line class="ln" x1="776" y1="672" x2="776" y2="564" marker-end="url(#fn)"/>
+  <text class="s" x="784" y="640">A → I0.0</text>
+
+  <!-- Generador → caja de resistencias -->
+  <polyline class="lo" points="645,735 645,792 1100,792 1100,564" marker-end="url(#fo)"/>
+  <text class="sc" x="870" y="784" fill="#c25a0a">A1–A2 (armadura) → caja de resistencias</text>
+
+  <!-- ===== Fila 4: qué hace cada parte ===== -->
+  <rect class="exis" x="30" y="830" width="370" height="170" rx="10"/>
+  <text x="48" y="856" fill="#1d3557" class="tit">Mando — igual que hoy</text>
+  <g font-size="12.5" fill="#1d3557">
+    <text x="48" y="882">• El PLC decide marcha, paro, giro y velocidad.</text>
+    <text x="48" y="904">• Paro NC, Listo y SinFalla siguen mandando.</text>
+    <text x="48" y="926">• La carga y la IA no tocan Q0.0–Q0.2 ni QW112.</text>
+    <text x="48" y="948">• Si la PC se apaga, el banco funciona igual.</text>
+  </g>
+
+  <rect class="carga" x="415" y="830" width="370" height="170" rx="10"/>
+  <text x="433" y="856" fill="#c25a0a" class="tit">Carga — nuevo</text>
+  <g font-size="12.5" fill="#1d3557">
+    <text x="433" y="882">• 0 a 100 % en pasos de 25 % (S1–S4).</text>
+    <text x="433" y="904">• El PLC sabe el paso (I1.2–I1.5) y mide la</text>
+    <text x="445" y="922">corriente del motor (IW66).</text>
+    <text x="433" y="944">• El motor trabaja como en una máquina real:</text>
+    <text x="445" y="962">baja la velocidad y sube la corriente.</text>
+  </g>
+
+  <rect class="ia" x="800" y="830" width="370" height="170" rx="10"/>
+  <text x="818" y="856" fill="#0b7f7f" class="tit">IA — nuevo</text>
+  <g font-size="12.5" fill="#1d3557">
+    <text x="818" y="882">• Aprende RPM y corriente normales por carga.</text>
+    <text x="818" y="904">• Avisa: RPM bajas o corriente alta para la</text>
+    <text x="830" y="922">carga, carga que no responde (F1/Q1), encoder.</text>
+    <text x="818" y="944">• Estima par y potencia (sensor virtual).</text>
+    <text x="818" y="966">• Solo informa en el TP700.</text>
+  </g>
+
+  <text x="600" y="1028" fill="#7a8a99" font-size="11" text-anchor="middle">TECNM Campus Culiacán · Laboratorio de Automatización · Vista general: los detalles de cableado están en Carga_Generador_DC.svg y Eje_y_Conexiones_Generador_DC.svg</text>
+</svg>
