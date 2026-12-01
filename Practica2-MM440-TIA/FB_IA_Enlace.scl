@@ -1,0 +1,194 @@
+// =====================================================================
+// FB_IA_Enlace  -  Version 1.0
+// TECNM Campus Culiacan - Laboratorio de Automatizacion
+// S7-1214C AC/DC/RLY + MICROMASTER 440 + TP700 Comfort + PC de analisis
+//
+// Funcion:
+//   1. Vigila el "Latido" que escribe la PC de analisis (IA) en DB_IA.
+//      Si no cambia durante Tiempo_Vigilancia (3 s por defecto), la IA
+//      se considera FUERA DE LINEA.
+//   2. Entrega al HMI valores de la IA ya validados: si la IA esta fuera
+//      de linea o sin modelo, NO se muestra el ultimo resultado que dejo
+//      escrito la PC (podria ser una anomalia vieja).
+//   3. Copia cada scan las senales del banco a "DB_IA".PLC_a_PC para que
+//      la PC las lea.
+//
+// REGLA DE SEGURIDAD: este FB solo informa. Ninguna salida de este FB se
+// conecta a Q0.0, Q0.1, Q0.2, QW112, a FB_MM440 ni a la consigna. Marcha,
+// Paro, Reset, Listo y SinFalla siguen funcionando igual con o sin IA.
+// El TON de este FB es solo para vigilar el enlace; el programa del motor
+// (FB_MM440) sigue sin temporizadores.
+//
+// Requisitos: UDT_MM440.udt (tipos UDT_IA_*) y DB_Globales.db (DB_IA).
+// Orden de generacion desde fuentes:
+//   UDT_MM440.udt -> DB_Globales.db -> FB_MM440.scl -> FB_IA_Enlace.scl
+//
+// Comentarios sin acentos a proposito (codificacion al importar).
+// Estado: NO compilado en TIA ni probado en CPU real.
+// ---------------------------------------------------------------------
+// Llamada en OB1, DESPUES de la llamada a FB_MM440 (para leer las
+// ordenes ya calculadas en este scan). Una vez por ciclo, sin condicionar
+// EN. Ejemplo con OB1 en SCL (en LAD, conectar los mismos pines):
+//
+//   "DB_IA_Enlace"(Inicializar         := "FirstScan",
+//                  Cmd_Marcha          := "DO_Marcha",          // %Q0.0
+//                  Cmd_Giro            := "DO_Giro",            // %Q0.1
+//                  Cmd_Reset           := "DO_Reset",           // %Q0.2
+//                  Variador_Listo      := "DI_Listo",           // %I1.0
+//                  Variador_SinFalla   := "DI_SinFalla",        // %I1.1
+//                  Usar_Referencia_HMI := "DB_HMI".Usar_Referencia_HMI,
+//                  RPM_Config_OK       := "DB_MM440".RPM_Config_OK,
+//                  Consigna_Hz         := "DB_MM440".Consigna_Hz,
+//                  RPM                 := "DB_MM440".RPM,
+//                  AO_Raw              := "DB_MM440".AO_Raw,
+//                  Corriente_Raw       := 0,    // o "AI_Corriente" %IW66 si se cablea AOUT1
+//                  PC_a_PLC            := "DB_IA".PC_a_PLC,
+//                  PLC_a_PC            := "DB_IA".PLC_a_PC);
+//
+// Las salidas (Estado_IA, Anomalia_Mostrada, ...) quedan sin conexion
+// externa y se leen en "DB_IA_Enlace" (DB de instancia que crea TIA).
+// ---------------------------------------------------------------------
+// Variables HMI sugeridas (tabla "IA", Conexion_PLC, adquisicion 500 ms):
+//   IA_Estado        Int   "DB_IA_Enlace".Estado_IA            campo simbolico
+//                          Lista_IA_Estado: 0 IA FUERA DE LINEA, 1 IA SIN MODELO,
+//                                           2 IA: NORMAL, 3 IA: ANOMALIA
+//   IA_Codigo        Int   "DB_IA_Enlace".Codigo_Mostrado      campo simbolico
+//                          Lista_IA_Codigo: 0 SIN OBSERVACIONES, 1 RPM BAJAS,
+//                          2 RPM CERO CON MARCHA, 3 RPM ALTAS, 4 CORRIENTE ALTA,
+//                          9 SIN DATOS
+//   IA_Anomalia      Bool  "DB_IA_Enlace".Anomalia_Mostrada    circulo (0 gris, 1 naranja)
+//   IA_RPM_Esperadas Real  "DB_IA_Enlace".RPM_Esperadas_Mostradas  campo de salida
+//   IA_Puntaje       Real  "DB_IA_Enlace".Puntaje_Mostrado     campo de salida
+// Rotular "Aviso de IA - no es proteccion".
+// ---------------------------------------------------------------------
+// Lo que debe hacer el programa de la PC:
+//   - Leer DB_IA bytes 0...13 (PLC_a_PC). NUNCA escribir en ellos.
+//   - Escribir DB_IA bytes 14...27 (PC_a_PLC) en UNA sola peticion por
+//     ciclo, con Latido ya incrementado. Incrementar Latido solo si el
+//     ciclo de analisis termino bien (si la PC se cuelga, el latido se
+//     detiene y el PLC lo detecta).
+//   - Latido puede dar la vuelta (32767 -> 0): cualquier cambio cuenta.
+//   - No enviar NaN ni infinito en Puntaje ni en RPM_Esperadas.
+//   - Poner Modelo_Listo = FALSE mientras el modelo no este cargado o no
+//     tenga datos suficientes.
+// =====================================================================
+FUNCTION_BLOCK "FB_IA_Enlace"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+   VAR_INPUT
+      Inicializar : Bool;   // "FirstScan" de la CPU
+      Cmd_Marcha : Bool;   // "DO_Marcha" %Q0.0 (ya calculada por FB_MM440)
+      Cmd_Giro : Bool;   // "DO_Giro" %Q0.1
+      Cmd_Reset : Bool;   // "DO_Reset" %Q0.2
+      Variador_Listo : Bool;   // "DI_Listo" %I1.0
+      Variador_SinFalla : Bool;   // "DI_SinFalla" %I1.1
+      Usar_Referencia_HMI : Bool;   // "DB_HMI".Usar_Referencia_HMI
+      RPM_Config_OK : Bool;   // "DB_MM440".RPM_Config_OK
+      Consigna_Hz : Real;   // "DB_MM440".Consigna_Hz
+      RPM : Real;   // "DB_MM440".RPM
+      AO_Raw : Int;   // "DB_MM440".AO_Raw
+      Corriente_Raw : Int := 0;   // Opcional: AOUT1 del MM440 en %IW66; 0 si no se cablea
+      PC_a_PLC : "UDT_IA_PC_a_PLC";   // "DB_IA".PC_a_PLC: lo escribe la PC; aqui solo se lee
+      Tiempo_Vigilancia : Time := T#3S;   // Sin cambio de Latido durante este tiempo -> fuera de linea
+   END_VAR
+
+   VAR_OUTPUT
+      IA_En_Linea : Bool;   // TRUE = se ha visto cambiar el Latido dentro del tiempo de vigilancia
+      Estado_IA : Int;   // 0 fuera de linea, 1 sin modelo, 2 normal, 3 anomalia
+      Anomalia_Mostrada : Bool;   // Anomalia validada (FALSE si la IA no esta en linea con modelo)
+      Codigo_Mostrado : Int;   // Codigo de la PC; 9 = sin datos validos
+      Puntaje_Mostrado : Real;   // 0.0...1.0; 0.0 si no hay datos validos
+      RPM_Esperadas_Mostradas : Real;   // 0.0...2000.0; 0.0 si no hay datos validos
+      Tiempo_Sin_Latido : Time;   // Tiempo transcurrido desde el ultimo cambio de Latido
+   END_VAR
+
+   VAR_IN_OUT
+      PLC_a_PC : "UDT_IA_PLC_a_PC";   // "DB_IA".PLC_a_PC: este FB lo escribe cada scan
+   END_VAR
+
+   VAR
+      TON_Vigilancia : TON_TIME;   // Multiinstancia: cuenta mientras el Latido no cambia
+      Latido_Anterior : Int;   // Ultimo valor de Latido visto
+      Latido_Visto : Bool;   // TRUE tras el primer cambio de Latido desde el arranque
+   END_VAR
+
+   VAR_TEMP
+      Latido_Cambio : Bool;   // TRUE en el scan en que cambia el Latido
+      PT_Efectivo : Time;   // Tiempo de vigilancia, minimo 1 s
+      Datos_Validos : Bool;   // IA en linea y con modelo listo
+   END_VAR
+
+
+BEGIN
+	// ---- 1. Vigilancia del Latido ----------------------------------------
+	// En el primer scan se toma el valor actual como referencia: un valor
+	// que ya estuviera en el DB no cuenta como latido.
+	IF #Inicializar THEN
+	    #Latido_Anterior := #PC_a_PLC.Latido;
+	    #Latido_Visto := FALSE;
+	END_IF;
+
+	#Latido_Cambio := (#PC_a_PLC.Latido <> #Latido_Anterior);
+	#Latido_Anterior := #PC_a_PLC.Latido;
+	IF #Latido_Cambio THEN
+	    #Latido_Visto := TRUE;
+	END_IF;
+
+	// Un tiempo de vigilancia demasiado corto dejaria la IA siempre fuera
+	// de linea: se impone un minimo de 1 s.
+	IF #Tiempo_Vigilancia < T#1S THEN
+	    #PT_Efectivo := T#1S;
+	ELSE
+	    #PT_Efectivo := #Tiempo_Vigilancia;
+	END_IF;
+
+	// El TON cuenta mientras el Latido NO cambia; cada cambio lo reinicia.
+	#TON_Vigilancia(IN := NOT #Latido_Cambio,
+	                PT := #PT_Efectivo);
+	#Tiempo_Sin_Latido := #TON_Vigilancia.ET;
+
+	#IA_En_Linea := #Latido_Visto
+	                AND NOT #TON_Vigilancia.Q
+	                AND NOT #Inicializar;
+
+	// ---- 2. Valores para el HMI (solo indicacion, nunca mando) -----------
+	#Datos_Validos := #IA_En_Linea AND #PC_a_PLC.Modelo_Listo;
+
+	IF NOT #IA_En_Linea THEN
+	    #Estado_IA := 0;   // IA fuera de linea
+	ELSIF NOT #PC_a_PLC.Modelo_Listo THEN
+	    #Estado_IA := 1;   // IA en linea, sin modelo
+	ELSIF #PC_a_PLC.Anomalia THEN
+	    #Estado_IA := 3;   // IA: anomalia
+	ELSE
+	    #Estado_IA := 2;   // IA: normal
+	END_IF;
+
+	IF #Datos_Validos THEN
+	    #Anomalia_Mostrada := #PC_a_PLC.Anomalia;
+	    #Codigo_Mostrado := #PC_a_PLC.Codigo_Diagnostico;
+	    #Puntaje_Mostrado := LIMIT(MN := REAL#0.0, IN := #PC_a_PLC.Puntaje, MX := REAL#1.0);
+	    #RPM_Esperadas_Mostradas := LIMIT(MN := REAL#0.0, IN := #PC_a_PLC.RPM_Esperadas, MX := REAL#2000.0);
+	ELSE
+	    // No mostrar el ultimo resultado que dejo escrito la PC.
+	    #Anomalia_Mostrada := FALSE;
+	    #Codigo_Mostrado := 9;   // Sin datos
+	    #Puntaje_Mostrado := 0.0;
+	    #RPM_Esperadas_Mostradas := 0.0;
+	END_IF;
+
+	// ---- 3. Copia PLC -> PC (la PC solo lee estos datos) ------------------
+	#PLC_a_PC.Cmd_Marcha := #Cmd_Marcha;
+	#PLC_a_PC.Cmd_Giro := #Cmd_Giro;
+	#PLC_a_PC.Cmd_Reset := #Cmd_Reset;
+	#PLC_a_PC.Variador_Listo := #Variador_Listo;
+	#PLC_a_PC.Variador_SinFalla := #Variador_SinFalla;
+	#PLC_a_PC.Usar_Referencia_HMI := #Usar_Referencia_HMI;
+	#PLC_a_PC.RPM_Config_OK := #RPM_Config_OK;
+	#PLC_a_PC.IA_En_Linea := #IA_En_Linea;
+	#PLC_a_PC.Consigna_Hz := #Consigna_Hz;
+	#PLC_a_PC.RPM := #RPM;
+	#PLC_a_PC.AO_Raw := #AO_Raw;
+	#PLC_a_PC.Corriente_Raw := #Corriente_Raw;
+
+END_FUNCTION_BLOCK
