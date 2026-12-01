@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 990" width="1200" height="990" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Banco MM440 con carga por generador DC</title>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d3557"/>
+    </marker>
+    <style>
+      .t  { fill:#1d3557; font-size:13px; }
+      .tc { fill:#1d3557; font-size:13px; text-anchor:middle; }
+      .s  { fill:#3d5a73; font-size:11px; }
+      .sc { fill:#3d5a73; font-size:11px; text-anchor:middle; }
+      .b  { font-weight:700; }
+      .h  { fill:#0b6e6e; font-size:18px; font-weight:700; }
+      .caja { fill:#f3f7fa; stroke:#1d3557; stroke-width:1.6; }
+      .linea { stroke:#1d3557; stroke-width:2; fill:none; }
+      .pos { stroke:#b23a3a; stroke-width:2.4; fill:none; }
+      .neg { stroke:#1d3557; stroke-width:2.4; fill:none; }
+      .eje { stroke:#7a8a99; stroke-width:7; stroke-linecap:round; }
+      .guarda { fill:none; stroke:#e07a1f; stroke-width:2; stroke-dasharray:7 5; }
+      .cerco { fill:none; stroke:#7a8a99; stroke-width:1.6; stroke-dasharray:6 5; }
+      .mando { fill:none; stroke:#0b6e6e; stroke-width:1.6; stroke-dasharray:5 4; }
+      .punto { fill:#1d3557; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="990" fill="#ffffff"/>
+
+  <!-- Encabezado -->
+  <rect x="0" y="0" width="1200" height="58" fill="#1d3557"/>
+  <text x="30" y="37" fill="#ffffff" font-size="22" font-weight="700">Banco MM440 con carga por generador DC</text>
+  <text x="1170" y="35" fill="#f4a261" font-size="13" text-anchor="end">Práctica 2 · esquema de referencia: ajustar valores a la placa del motor DC</text>
+
+  <!-- ===================== 1. Montaje ===================== -->
+  <text class="h" x="30" y="92">1 · Montaje mecánico y conexiones</text>
+
+  <!-- Mando del PLC al MM440 (sin cambios) -->
+  <path class="mando" d="M1085,150 V128 H115 V150"/>
+  <text class="sc" x="600" y="121">Q0.0, Q0.1, Q0.2 → bornes 5, 6, 7 · QW112 → bornes 3/4 (sin cambios)</text>
+
+  <!-- MM440 -->
+  <rect class="caja" x="40" y="150" width="150" height="110" rx="8"/>
+  <text class="tc b" x="115" y="190" font-size="17">MM440</text>
+  <text class="sc" x="115" y="210">variador</text>
+  <text class="sc" x="115" y="245">salida U V W</text>
+  <text class="sc" x="115" y="278">entrada L1 L2 L3</text>
+
+  <!-- Cables U V W -->
+  <line class="linea" x1="190" y1="185" x2="300" y2="185"/>
+  <line class="linea" x1="190" y1="205" x2="300" y2="205"/>
+  <line class="linea" x1="190" y1="225" x2="300" y2="225"/>
+  <text class="sc" x="245" y="180">U</text>
+  <text class="sc" x="245" y="200">V</text>
+  <text class="sc" x="245" y="220">W</text>
+
+  <!-- Base común -->
+  <rect x="290" y="252" width="500" height="7" fill="#c9d3dc"/>
+  <text class="sc" x="385" y="274">base común rígida, ejes alineados</text>
+
+  <!-- Motor trifásico -->
+  <rect class="caja" x="300" y="160" width="170" height="90" rx="10"/>
+  <text class="tc b" x="385" y="198" font-size="17">M 3~</text>
+  <text class="sc" x="385" y="218">motor trifásico</text>
+  <text class="sc" x="385" y="234">1 HP · 1750 rpm</text>
+
+  <!-- Eje y acoplamiento -->
+  <line class="eje" x1="470" y1="205" x2="610" y2="205"/>
+  <rect x="525" y="187" width="30" height="36" rx="4" fill="#f4a261" stroke="#1d3557" stroke-width="1.4"/>
+  <rect class="guarda" x="478" y="170" width="124" height="70" rx="6"/>
+  <text class="sc" x="540" y="274" fill="#c4620f">guarda</text>
+  <text class="sc" x="540" y="288" fill="#c4620f">NOM-004-STPS-1999</text>
+  <text class="sc" x="540" y="304">acoplamiento flexible</text>
+
+  <!-- Generador DC -->
+  <rect class="caja" x="610" y="160" width="170" height="90" rx="10"/>
+  <text class="tc b" x="695" y="198" font-size="17">G =</text>
+  <text class="sc" x="695" y="218">motor DC como generador</text>
+  <text class="sc" x="695" y="234">~1 HP</text>
+  <!-- Bornes de armadura -->
+  <line class="pos" x1="665" y1="250" x2="665" y2="292"/>
+  <line class="neg" x1="725" y1="250" x2="725" y2="292"/>
+  <circle cx="665" cy="296" r="4" fill="#b23a3a"/>
+  <circle cx="725" cy="296" r="4" class="punto"/>
+  <text class="sc b" x="665" y="316">A1</text>
+  <text class="sc b" x="725" y="316">A2</text>
+  <text class="s" x="745" y="312">→ al circuito de carga (2)</text>
+
+  <!-- Encoder -->
+  <line class="eje" x1="780" y1="205" x2="815" y2="205"/>
+  <rect class="caja" x="815" y="185" width="90" height="40" rx="6"/>
+  <text class="tc b" x="860" y="202" font-size="12">Encoder</text>
+  <text class="sc" x="860" y="217">400 p/rev</text>
+  <text class="s" x="792" y="248">en el eje trasero del generador</text>
+  <text class="s" x="792" y="262">(o en el trifásico si tiene doble flecha)</text>
+  <text class="s" x="792" y="276" fill="#c4620f">Relación ≠ 1:1 → ajustar DB_Ajustes.PPR</text>
+
+  <!-- Encoder al PLC -->
+  <line class="linea" x1="905" y1="205" x2="996" y2="205" marker-end="url(#flecha)"/>
+  <text class="sc" x="952" y="198">A → I0.0</text>
+
+  <!-- PLC -->
+  <rect class="caja" x="1000" y="150" width="170" height="95" rx="8"/>
+  <text class="tc b" x="1085" y="188" font-size="17">S7-1214C</text>
+  <text class="sc" x="1085" y="210">I0.0: HSC del encoder</text>
+  <text class="sc" x="1085" y="228">programa sin cambios</text>
+
+  <line x1="30" y1="332" x2="1170" y2="332" stroke="#d5dde5" stroke-width="1.5"/>
+
+  <!-- ===================== 2. Circuito de carga ===================== -->
+  <text class="h" x="30" y="364">2 · Circuito de carga en los bornes del generador</text>
+
+  <!-- Bornes -->
+  <circle cx="70" cy="430" r="6" fill="#ffffff" stroke="#b23a3a" stroke-width="2.4"/>
+  <circle cx="70" cy="650" r="6" fill="#ffffff" stroke="#1d3557" stroke-width="2.4"/>
+  <text class="tc b" x="70" y="414">A1</text>
+  <text class="tc b" x="70" y="676">A2</text>
+  <text class="sc" x="70" y="692">del generador</text>
+
+  <!-- A1 → fusible → Q1 → amperímetro → barra + -->
+  <line class="pos" x1="76" y1="430" x2="115" y2="430"/>
+  <rect x="115" y="421" width="50" height="18" rx="2" fill="#ffffff" stroke="#b23a3a" stroke-width="2"/>
+  <line x1="115" y1="430" x2="165" y2="430" stroke="#b23a3a" stroke-width="1.4"/>
+  <text class="sc b" x="140" y="410">F1</text>
+  <text class="sc" x="140" y="456">fusible ≤ I nominal</text>
+  <line class="pos" x1="165" y1="430" x2="206" y2="430"/>
+  <circle cx="210" cy="430" r="4" fill="#b23a3a"/>
+  <line x1="210" y1="430" x2="244" y2="411" stroke="#b23a3a" stroke-width="2.4"/>
+  <circle cx="250" cy="430" r="4" fill="#b23a3a"/>
+  <text class="sc b" x="230" y="402">Q1</text>
+  <text class="sc" x="232" y="474">interruptor</text>
+  <text class="sc" x="232" y="488">para DC</text>
+  <line class="pos" x1="254" y1="430" x2="284" y2="430"/>
+  <circle cx="300" cy="430" r="16" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+  <text class="tc b" x="300" y="435">A</text>
+  <line class="pos" x1="316" y1="430" x2="830" y2="430"/>
+  <text class="s" x="330" y="420" fill="#b23a3a">+</text>
+
+  <!-- Barra − -->
+  <line class="neg" x1="76" y1="650" x2="830" y2="650"/>
+  <text class="s" x="330" y="644">−</text>
+
+  <!-- Voltímetro -->
+  <line class="linea" x1="380" y1="430" x2="380" y2="524"/>
+  <circle cx="380" cy="540" r="16" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+  <text class="tc b" x="380" y="545">V</text>
+  <line class="linea" x1="380" y1="556" x2="380" y2="650"/>
+  <circle cx="380" cy="430" r="4" class="punto"/>
+  <circle cx="380" cy="650" r="4" class="punto"/>
+
+  <!-- Caja de resistencias -->
+  <rect class="cerco" x="448" y="398" width="456" height="276" rx="8"/>
+  <text class="tc" x="676" y="391" fill="#c4620f">Caja metálica ventilada con rejilla: las resistencias se calientan</text>
+
+  <!-- Ramas S1..S4 / R1..R4 -->
+  <g id="rama1">
+    <circle cx="500" cy="430" r="4" class="punto"/>
+    <line class="linea" x1="500" y1="430" x2="500" y2="462"/>
+    <circle cx="500" cy="465" r="3.5" class="punto"/>
+    <line x1="500" y1="465" x2="516" y2="492" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="500" cy="497" r="3.5" class="punto"/>
+    <line class="linea" x1="500" y1="497" x2="500" y2="520"/>
+    <path class="linea" d="M500,520 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="linea" x1="500" y1="600" x2="500" y2="650"/>
+    <circle cx="500" cy="650" r="4" class="punto"/>
+    <text class="t b" x="486" y="486" text-anchor="end">S1</text>
+    <text class="t b" x="518" y="552">R1</text>
+    <text class="s" x="518" y="568">200 Ω</text>
+    <text class="s" x="518" y="583">300 W</text>
+  </g>
+  <g transform="translate(110,0)">
+    <circle cx="500" cy="430" r="4" class="punto"/>
+    <line class="linea" x1="500" y1="430" x2="500" y2="462"/>
+    <circle cx="500" cy="465" r="3.5" class="punto"/>
+    <line x1="500" y1="465" x2="516" y2="492" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="500" cy="497" r="3.5" class="punto"/>
+    <line class="linea" x1="500" y1="497" x2="500" y2="520"/>
+    <path class="linea" d="M500,520 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="linea" x1="500" y1="600" x2="500" y2="650"/>
+    <circle cx="500" cy="650" r="4" class="punto"/>
+    <text class="t b" x="486" y="486" text-anchor="end">S2</text>
+    <text class="t b" x="518" y="552">R2</text>
+    <text class="s" x="518" y="568">200 Ω</text>
+    <text class="s" x="518" y="583">300 W</text>
+  </g>
+  <g transform="translate(220,0)">
+    <circle cx="500" cy="430" r="4" class="punto"/>
+    <line class="linea" x1="500" y1="430" x2="500" y2="462"/>
+    <circle cx="500" cy="465" r="3.5" class="punto"/>
+    <line x1="500" y1="465" x2="516" y2="492" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="500" cy="497" r="3.5" class="punto"/>
+    <line class="linea" x1="500" y1="497" x2="500" y2="520"/>
+    <path class="linea" d="M500,520 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="linea" x1="500" y1="600" x2="500" y2="650"/>
+    <circle cx="500" cy="650" r="4" class="punto"/>
+    <text class="t b" x="486" y="486" text-anchor="end">S3</text>
+    <text class="t b" x="518" y="552">R3</text>
+    <text class="s" x="518" y="568">200 Ω</text>
+    <text class="s" x="518" y="583">300 W</text>
+  </g>
+  <g transform="translate(330,0)">
+    <line class="linea" x1="500" y1="430" x2="500" y2="462"/>
+    <circle cx="500" cy="465" r="3.5" class="punto"/>
+    <line x1="500" y1="465" x2="516" y2="492" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="500" cy="497" r="3.5" class="punto"/>
+    <line class="linea" x1="500" y1="497" x2="500" y2="520"/>
+    <path class="linea" d="M500,520 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="linea" x1="500" y1="600" x2="500" y2="650"/>
+    <text class="t b" x="486" y="486" text-anchor="end">S4</text>
+    <text class="t b" x="518" y="552">R4</text>
+    <text class="s" x="518" y="568">200 Ω</text>
+    <text class="s" x="518" y="583">300 W</text>
+  </g>
+
+  <!-- Campo (opcional) -->
+  <rect class="cerco" x="935" y="398" width="235" height="276" rx="8"/>
+  <text class="sc b" x="1052" y="420">Solo si el generador tiene campo</text>
+  <text class="sc" x="1052" y="435">(excitación independiente o derivación)</text>
+  <circle cx="975" cy="470" r="5" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+  <circle cx="975" cy="560" r="5" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+  <text class="s b" x="960" y="474" text-anchor="end">F1</text>
+  <text class="s b" x="960" y="564" text-anchor="end">F2</text>
+  <line class="linea" x1="980" y1="470" x2="1010" y2="470"/>
+  <circle cx="1013" cy="470" r="3.5" class="punto"/>
+  <line x1="1013" y1="470" x2="1043" y2="455" stroke="#1d3557" stroke-width="2"/>
+  <circle cx="1048" cy="470" r="3.5" class="punto"/>
+  <text class="sc b" x="1030" y="450">Q2</text>
+  <line class="linea" x1="1051" y1="470" x2="1110" y2="470"/>
+  <line class="linea" x1="1110" y1="470" x2="1110" y2="495"/>
+  <circle cx="1110" cy="515" r="20" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+  <text class="tc b" x="1110" y="520">=</text>
+  <text class="s" x="1135" y="500">+</text>
+  <text class="s" x="1135" y="538">−</text>
+  <line class="linea" x1="1110" y1="535" x2="1110" y2="560"/>
+  <line class="linea" x1="980" y1="560" x2="1110" y2="560"/>
+  <text class="sc" x="1052" y="592">fuente DC a la tensión</text>
+  <text class="sc" x="1052" y="606">nominal de campo (placa)</text>
+  <text class="sc" x="1052" y="630">Sin campo → no genera → sin carga</text>
+  <text class="sc" x="1052" y="646">Variando el campo se ajusta</text>
+  <text class="sc" x="1052" y="660">la carga de forma continua</text>
+
+  <line x1="30" y1="712" x2="1170" y2="712" stroke="#d5dde5" stroke-width="1.5"/>
+
+  <!-- ===================== 3. Pasos y seguridad ===================== -->
+  <text class="h" x="30" y="744">3 · Pasos de carga</text>
+  <text class="s" x="200" y="744">ejemplo: generador de 180 V a 1750 rpm</text>
+
+  <rect x="30" y="756" width="610" height="24" fill="#1d3557"/>
+  <text x="40" y="773" fill="#ffffff" font-size="12" font-weight="700">Cerrados</text>
+  <text x="165" y="773" fill="#ffffff" font-size="12" font-weight="700">R total</text>
+  <text x="265" y="773" fill="#ffffff" font-size="12" font-weight="700">Corriente</text>
+  <text x="370" y="773" fill="#ffffff" font-size="12" font-weight="700">Potencia en R</text>
+  <text x="500" y="773" fill="#ffffff" font-size="12" font-weight="700">Carga del motor 1 HP</text>
+
+  <g font-size="12.5" fill="#1d3557">
+    <rect x="30" y="780" width="610" height="22" fill="#f3f7fa"/>
+    <text x="40" y="796">Ninguno</text><text x="165" y="796">abierto</text><text x="265" y="796">0 A</text><text x="370" y="796">0 W</text><text x="500" y="796">~3 % (fricción)</text>
+    <text x="40" y="818">S1</text><text x="165" y="818">200 Ω</text><text x="265" y="818">0.9 A</text><text x="370" y="818">160 W</text><text x="500" y="818">~25 %</text>
+    <rect x="30" y="824" width="610" height="22" fill="#f3f7fa"/>
+    <text x="40" y="840">S1 + S2</text><text x="165" y="840">100 Ω</text><text x="265" y="840">1.8 A</text><text x="370" y="840">320 W</text><text x="500" y="840">~50 %</text>
+    <text x="40" y="862">S1 a S3</text><text x="165" y="862">67 Ω</text><text x="265" y="862">2.7 A</text><text x="370" y="862">490 W</text><text x="500" y="862">~75 %</text>
+    <rect x="30" y="868" width="610" height="22" fill="#f3f7fa"/>
+    <text x="40" y="884">S1 a S4</text><text x="165" y="884">50 Ω</text><text x="265" y="884">3.6 A</text><text x="370" y="884">650 W</text><text x="500" y="884">~100 %</text>
+  </g>
+  <text class="s" x="30" y="912">A menor velocidad la tensión baja en proporción: la misma combinación carga menos (par ∝ rpm).</text>
+  <text class="s" x="30" y="928">Carga del motor estimada con ~85 % de eficiencia del generador. Recalcular con la placa real.</text>
+
+  <!-- Seguridad -->
+  <rect x="670" y="738" width="500" height="196" rx="8" fill="#fff4e8" stroke="#e07a1f" stroke-width="1.6"/>
+  <text x="690" y="764" fill="#c4620f" font-size="15" font-weight="700">Seguridad</text>
+  <g font-size="12.5" fill="#1d3557">
+    <text x="690" y="790">• Nunca poner A1–A2 en corto con el eje girando.</text>
+    <text x="690" y="812">• Hay tensión en A1–A2 siempre que el eje gira, también al frenar.</text>
+    <text x="690" y="834">• Conmutar S1–S4 con el motor detenido, o con interruptores para DC.</text>
+    <text x="690" y="856">• Corriente total ≤ corriente nominal de armadura; F1 a ese valor.</text>
+    <text x="690" y="878">• En reversa (Q0.1) se invierte la polaridad de A1–A2.</text>
+    <text x="690" y="900">• Guarda sobre ejes y acoplamiento; no tocar con el banco girando.</text>
+    <text x="690" y="922">• No exceder la carga de plena placa del motor trifásico.</text>
+  </g>
+
+  <text x="600" y="972" fill="#7a8a99" font-size="11" text-anchor="middle">TECNM Campus Culiacán · Laboratorio de Automatización · Esquema de referencia: verificar valores y protecciones con la placa de los equipos antes de energizar.</text>
+</svg>
