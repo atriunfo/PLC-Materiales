@@ -1,0 +1,175 @@
+// =====================================================================
+// FB_MM440  -  Version 2.1  (programa base 2.0 + referencia desde HMI)
+// TECNM Campus Culiacan - Laboratorio de Automatizacion
+// S7-1214C AC/DC/RLY + MICROMASTER 440 + encoder NPN + TP700 Comfort
+//
+// Origen:
+//   - "02 - Programa LAD y tablas de interfaz" (edicion 2.0): redes 01-17.
+//   - "Practica 2 - Guia HMI TP700": subredes 9A-9F, que sustituyen a la
+//     antigua red 09, y dos entradas nuevas (Usar_Referencia_HMI,
+//     RPM_Referencia_HMI).
+//
+// Uso: alternativa en SCL al FB_MM440 en LAD. ELEGIR UNO: no tener dos
+// bloques que escriban las mismas salidas. Al generar desde esta fuente,
+// TIA reemplaza un FB_MM440 existente con el mismo nombre: guardar antes
+// una copia del proyecto.
+//
+// Importar en TIA Portal:
+//   PLC_1 > Archivos fuente externos > Agregar nuevo archivo externo
+//   > elegir este .scl > clic derecho > Generar bloques a partir de fuente.
+//   Orden recomendado: UDT_MM440.udt -> DB_Globales.db -> FB_MM440.scl
+//   (este FB no depende de los UDT; los DB si).
+//
+// Comentarios sin acentos a proposito, para evitar problemas de
+// codificacion al importar la fuente.
+//
+// Estado: NO compilado en TIA ni probado en CPU/variador reales.
+// ---------------------------------------------------------------------
+// Llamada en OB1 (ejemplo si OB1 esta en SCL; en LAD conectar los mismos
+// pines a la caja). Ejecutar una vez por ciclo, sin condicionar EN.
+//
+//   "DB_MM440"(Inicializar         := "FirstScan",
+//              Marcha              := "PB_Marcha",          // %I0.4
+//              Paro_OK             := "PB_Paro_OK",         // %I0.5
+//              Selector_Giro       := "SW_Giro",            // %I0.6
+//              Reset               := "PB_Reset",           // %I0.7
+//              Variador_Listo      := "DI_Listo",           // %I1.0
+//              Variador_SinFalla   := "DI_SinFalla",        // %I1.1
+//              Pot_Raw             := "AI_Pot",             // %IW64
+//              Encoder_Hz          := "HSC_Frecuencia_Hz",  // direccion real del HSC
+//              HSC_Configurado     := "DB_Ajustes".HSC_OK,
+//              Pulsos_Rev          := "DB_Ajustes".PPR,
+//              Usar_Referencia_HMI := "DB_HMI".Usar_Referencia_HMI,
+//              RPM_Referencia_HMI  := "DB_HMI".RPM_Consigna,
+//              Cmd_Marcha          => "DO_Marcha",          // %Q0.0
+//              Cmd_Giro            => "DO_Giro",            // %Q0.1
+//              Cmd_Reset           => "DO_Reset",           // %Q0.2
+//              AO_Raw              => "AO_Velocidad");      // %QW112
+//
+//   // Despues de la llamada (guia HMI, pag. 7):
+//   "DB_HMI".RPM_Referencia_Activa := "DB_MM440".Consigna_Hz * 1750.0 / 60.0;
+//   "DB_HMI".Motor_EnMovimiento := ("DB_MM440".RPM > 20.0)
+//                                  AND "DB_MM440".RPM_Config_OK;
+//
+// Las demas salidas (Entrada_Limitada, Consigna_Hz, RPM, ...) quedan sin
+// conexion externa y se leen en "DB_MM440".
+// =====================================================================
+FUNCTION_BLOCK "FB_MM440"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 2.1
+   VAR_INPUT
+      Inicializar : Bool;   // "FirstScan" de la CPU (byte de marcas de sistema)
+      Marcha : Bool;   // PB_Marcha %I0.4, pulsador NA; se usa el flanco positivo
+      Paro_OK : Bool;   // PB_Paro_OK %I0.5, pulsador NC: liberado = 1; 0 detiene
+      Selector_Giro : Bool;   // SW_Giro %I0.6; no borra el enclavamiento
+      Reset : Bool;   // PB_Reset %I0.7, reconocimiento manual
+      Variador_Listo : Bool;   // DI_Listo %I1.0: DOUT1, P0731 = 52.0; solo para iniciar
+      Variador_SinFalla : Bool;   // DI_SinFalla %I1.1: DOUT2, P0732 = 52.3 (inversion automatica Siemens)
+      Pot_Raw : Int;   // AI_Pot %IW64, 0...27648 nominal
+      Encoder_Hz : DInt;   // HSC_Frecuencia_Hz: frecuencia en Hz, NO cuentas acumuladas
+      HSC_Configurado : Bool;   // "DB_Ajustes".HSC_OK (FALSE hasta validar el HSC)
+      Pulsos_Rev : Real := 400.0;   // "DB_Ajustes".PPR (canal A x1, acoplamiento 1:1)
+      Usar_Referencia_HMI : Bool;   // NUEVO v2.1: "DB_HMI".Usar_Referencia_HMI (0 = pot, 1 = HMI)
+      RPM_Referencia_HMI : Real;   // NUEVO v2.1: "DB_HMI".RPM_Consigna (0...1750 rpm)
+   END_VAR
+
+   VAR_OUTPUT
+      Cmd_Marcha : Bool;   // -> DO_Marcha %Q0.0 -> MM440 borne 5 (ON/OFF1)
+      Cmd_Giro : Bool;   // -> DO_Giro %Q0.1 -> MM440 borne 6 (inversion)
+      Cmd_Reset : Bool;   // -> DO_Reset %Q0.2 -> MM440 borne 7 (reconocer falla)
+      Entrada_Limitada : Int;   // Observacion: 0...27648
+      Entrada_Normalizada : Real;   // Observacion: 0...1
+      Consigna_Hz : Real;   // Observacion: 0...60 Hz solicitados (fuente seleccionada)
+      Salida_Normalizada : Real;   // Observacion: 0...1
+      AO_Raw : Int;   // -> AO_Velocidad %QW112 -> MM440 bornes 3/4 (unica ruta de escritura)
+      RPM : Real;   // Observacion: velocidad medida, magnitud (sin signo)
+      RPM_Config_OK : Bool;   // Observacion: configuracion valida, NO diagnostico de cable
+   END_VAR
+
+   VAR
+      TrigMarcha : R_TRIG;   // Multiinstancia: memoria del flanco, no retentiva
+      EnMarcha : Bool;   // Enclavamiento de marcha, no retentivo
+   END_VAR
+
+   VAR_TEMP
+      Hz_Pot : Real;   // 9A: referencia del potenciometro, 0...60 Hz
+      RPM_HMI_Limitada : Real;   // 9B: RPM del HMI limitadas a 0...1750
+      Referencia_HMI_Normalizada : Real;   // 9C: 0...1
+      Hz_HMI : Real;   // 9D: referencia del HMI, 0...60 Hz
+      Consigna_Hz_Limitada : Real;   // 9E: salida del SEL (aun SIN limitar; la limita 9F)
+   END_VAR
+
+
+BEGIN
+	// ---- Red 01: flanco positivo de Marcha ------------------------------
+	// R_TRIG se ejecuta en TODOS los scans, incluso durante paro o reset.
+	#TrigMarcha(CLK := #Marcha);
+
+	// ---- Redes 02-03: autorizar arranque y enclavar con prioridad de paro
+	// Arranque_Valido = flanco AND Listo (Listo solo condiciona el inicio).
+	// Paro_OK = 0, SinFalla = 0, Reset = 1 o FirstScan retiran la marcha.
+	// NOT Inicializar descarta el flanco falso de un boton sostenido al
+	// arrancar la CPU.
+	#EnMarcha := (#EnMarcha OR (#TrigMarcha.Q AND #Variador_Listo))
+	             AND #Paro_OK
+	             AND #Variador_SinFalla
+	             AND NOT #Reset
+	             AND NOT #Inicializar;
+
+	// ---- Red 04: marcha del variador -------------------------------------
+	#Cmd_Marcha := #EnMarcha;
+
+	// ---- Red 05: sentido de giro (el MM440 invierte con sus rampas) ------
+	#Cmd_Giro := #Selector_Giro;
+
+	// ---- Red 06: reconocimiento manual de falla --------------------------
+	// Dura lo mismo que la pulsacion; sin temporizadores.
+	// Nota: con Reset = 1 la red 03 ya puso EnMarcha = 0 en este mismo scan,
+	// por lo que NOT Cmd_Marcha siempre se cumple aqui. Pulsar Reset con el
+	// motor en marcha apaga Q0.0 y enciende Q0.2 en el mismo scan, sin
+	// retardo entre ambas salidas.
+	// Procedimiento indicado: primero Paro, despues mantener y soltar Reset.
+	#Cmd_Reset := #Reset AND NOT #Cmd_Marcha AND NOT #Inicializar;
+
+	// ---- Redes 07-08: potenciometro IW64 -> 0...1 ------------------------
+	#Entrada_Limitada := LIMIT(MN := INT#0, IN := #Pot_Raw, MX := INT#27648);
+	#Entrada_Normalizada := NORM_X(MIN := INT#0, VALUE := #Entrada_Limitada, MAX := INT#27648);
+
+	// ---- Subredes 9A-9F (sustituyen a la antigua red 09) -----------------
+	// 9A: referencia del potenciometro en Hz
+	#Hz_Pot := SCALE_X(MIN := REAL#0.0, VALUE := #Entrada_Normalizada, MAX := REAL#60.0);
+
+	// 9B: limitar las RPM solicitadas desde el HMI (el limite del HMI no basta)
+	#RPM_HMI_Limitada := LIMIT(MN := REAL#0.0, IN := #RPM_Referencia_HMI, MX := REAL#1750.0);
+
+	// 9C: normalizar la referencia HMI (875.0 -> 0.5; 1750.0 -> 1.0)
+	#Referencia_HMI_Normalizada := NORM_X(MIN := REAL#0.0, VALUE := #RPM_HMI_Limitada, MAX := REAL#1750.0);
+
+	// 9D: convertir 0...1 a 0...60 Hz
+	#Hz_HMI := SCALE_X(MIN := REAL#0.0, VALUE := #Referencia_HMI_Normalizada, MAX := REAL#60.0);
+
+	// 9E: seleccionar la fuente. G = FALSE -> IN0 (pot); G = TRUE -> IN1 (HMI)
+	// El cambio es directo, sin transferencia sin salto: cambiar de fuente
+	// solo con el motor detenido.
+	#Consigna_Hz_Limitada := SEL(G := #Usar_Referencia_HMI, IN0 := #Hz_Pot, IN1 := #Hz_HMI);
+
+	// 9F: limitar la frecuencia seleccionada. UNICA escritura de Consigna_Hz.
+	#Consigna_Hz := LIMIT(MN := REAL#0.0, IN := #Consigna_Hz_Limitada, MX := REAL#60.0);
+
+	// ---- Redes 10-11: Hz -> salida analogica -----------------------------
+	// La referencia sigue disponible durante paro; Q0.0 retira la marcha.
+	#Salida_Normalizada := NORM_X(MIN := REAL#0.0, VALUE := #Consigna_Hz, MAX := REAL#60.0);
+	#AO_Raw := SCALE_X(MIN := INT#0, VALUE := #Salida_Normalizada, MAX := INT#27648);
+
+	// ---- Redes 12-17: RPM medidas por el HSC -----------------------------
+	// RPM = |Encoder_Hz| * 60 / Pulsos_Rev. Con 400 pulsos/rev: RPM = Hz * 0.15.
+	// No dividir otra vez entre la ventana de 100 ms: el HSC ya entrega Hz.
+	// RPM no interviene en el enclavamiento ni sirve como prueba de parada.
+	#RPM_Config_OK := #HSC_Configurado AND (#Pulsos_Rev > 0.0);
+	IF #RPM_Config_OK THEN
+	    #RPM := ABS(DINT_TO_REAL(#Encoder_Hz)) * 60.0 / #Pulsos_Rev;
+	ELSE
+	    #RPM := 0.0;
+	END_IF;
+
+END_FUNCTION_BLOCK

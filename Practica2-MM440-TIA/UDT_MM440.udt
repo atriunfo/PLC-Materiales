@@ -1,0 +1,94 @@
+// =====================================================================
+// Tipos de datos PLC (UDT) - Practica 2 MM440
+// TECNM Campus Culiacan - Laboratorio de Automatizacion
+//
+// Importar en TIA Portal ANTES de DB_Globales.db (los DB dependen de
+// estos tipos):
+//   PLC_1 > Archivos fuente externos > Agregar nuevo archivo externo
+//   > elegir este .udt > clic derecho > Generar bloques a partir de fuente.
+//   Los tipos aparecen en PLC_1 > Tipos de datos PLC.
+//
+// Parte 1: tipos para la practica actual (DB_HMI y DB_Ajustes).
+// Parte 2: tipos opcionales para el intercambio de datos con una PC de
+//          analisis (IA). Si no se usan, se pueden borrar de esta fuente.
+//
+// Comentarios sin acentos a proposito (codificacion al importar).
+// Estado: NO compilado en TIA.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// PARTE 1 - Practica actual
+// ---------------------------------------------------------------------
+
+// Interfaz PLC <-> TP700. Mismos nombres y orden que la tabla de DB_HMI
+// de la guia HMI (pag. 4): las variables HMI que apuntan a
+// "DB_HMI".RPM_Consigna, etc. siguen funcionando sin cambios.
+TYPE "UDT_HMI_Motor"
+VERSION : 0.1
+   STRUCT
+      Usar_Referencia_HMI : Bool := FALSE;   // HMI escribe: 0 = potenciometro, 1 = HMI
+      RPM_Consigna : Real := 0.0;   // HMI escribe: RPM solicitadas, 0...1750
+      RPM_Referencia_Activa : Real := 0.0;   // PLC escribe en OB1, despues de llamar al FB
+      Motor_EnMovimiento : Bool := FALSE;   // PLC escribe: RPM > 20 AND RPM_Config_OK
+   END_STRUCT;
+
+END_TYPE
+
+
+// Ajustes de la medicion de RPM (seccion 5 de la guia LAD).
+TYPE "UDT_Ajustes_RPM"
+VERSION : 0.1
+   STRUCT
+      HSC_OK : Bool := FALSE;   // TRUE solo despues de validar el HSC con tacometro
+      PPR : Real := 400.0;   // Pulsos por vuelta efectivos (canal A x1, acoplamiento 1:1)
+   END_STRUCT;
+
+END_TYPE
+
+
+// ---------------------------------------------------------------------
+// PARTE 2 - Opcional: intercambio con la PC de analisis (IA)
+// Se usan dentro de "DB_IA" (acceso estandar, no optimizado), para que
+// una PC pueda leer/escribir por direccion fija (p. ej. python-snap7).
+// Desplazamientos dentro de DB_IA (verificar en la columna Offset del
+// editor del DB despues de compilar):
+//   PLC_a_PC  byte 0.0 ... 13      PC_a_PLC  byte 14 ... 27
+// ---------------------------------------------------------------------
+
+// Datos que el PLC copia cada scan. La PC SOLO los lee.
+TYPE "UDT_IA_PLC_a_PC"
+VERSION : 0.1
+   STRUCT
+      Cmd_Marcha : Bool;   // 0.0  copia de DO_Marcha %Q0.0
+      Cmd_Giro : Bool;   // 0.1  copia de DO_Giro %Q0.1
+      Cmd_Reset : Bool;   // 0.2  copia de DO_Reset %Q0.2
+      Variador_Listo : Bool;   // 0.3  copia de DI_Listo %I1.0
+      Variador_SinFalla : Bool;   // 0.4  copia de DI_SinFalla %I1.1
+      Usar_Referencia_HMI : Bool;   // 0.5  fuente de la referencia
+      RPM_Config_OK : Bool;   // 0.6  "DB_MM440".RPM_Config_OK
+      IA_En_Linea : Bool;   // 0.7  calculado por el PLC (vigilancia de Latido)
+      Consigna_Hz : Real;   // 2    "DB_MM440".Consigna_Hz
+      RPM : Real;   // 6    "DB_MM440".RPM
+      AO_Raw : Int;   // 10   "DB_MM440".AO_Raw
+      Corriente_Raw : Int;   // 12   opcional: AOUT1 del MM440 -> %IW66 (0 si no se cablea)
+   END_STRUCT;
+
+END_TYPE
+
+
+// Resultados que escribe la PC. El PLC SOLO los muestra en el HMI:
+// nunca intervienen en Marcha, Paro, Reset ni en la consigna.
+TYPE "UDT_IA_PC_a_PLC"
+VERSION : 0.1
+   STRUCT
+      Latido : Int;   // 14   la PC lo incrementa en cada ciclo de analisis
+      Anomalia : Bool;   // 16.0 TRUE = comportamiento fuera de lo normal
+      Modelo_Listo : Bool;   // 16.1 TRUE = modelo cargado y con datos validos
+      Puntaje : Real;   // 18   0.0 normal ... 1.0 muy anomalo
+      RPM_Esperadas : Real;   // 22   RPM que el modelo espera para la consigna actual
+      Codigo_Diagnostico : Int;   // 26   0 normal, 1 RPM bajas, 2 RPM cero con marcha,
+                                  //      3 RPM altas, 4 corriente alta, 9 sin datos
+   END_STRUCT;
+
+END_TYPE

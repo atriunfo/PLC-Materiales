@@ -1,0 +1,73 @@
+// =====================================================================
+// Bloques de datos globales - Practica 2 MM440
+// TECNM Campus Culiacan - Laboratorio de Automatizacion
+//
+// Requiere haber generado antes UDT_MM440.udt.
+//   PLC_1 > Archivos fuente externos > Agregar nuevo archivo externo
+//   > elegir este .db > clic derecho > Generar bloques a partir de fuente.
+//
+// Si DB_Ajustes o DB_HMI ya existen (creados a mano segun las guias),
+// TIA pregunta si se sobrescriben. Los nombres de los miembros son los
+// mismos, asi que las llamadas en OB1 y las variables del HMI
+// ("DB_HMI".RPM_Consigna, etc.) siguen siendo validas. Despues: compilar
+// PLC y HMI, y actualizar la seleccion simbolica si TIA lo pide.
+//
+// DB_MM440 NO esta aqui: es el DB de instancia del FB y lo crea TIA al
+// llamar FB_MM440 en OB1.
+//
+// Comentarios sin acentos a proposito (codificacion al importar).
+// Estado: NO compilado en TIA.
+// =====================================================================
+
+
+// Ajustes de la medicion de RPM. DB basado en el tipo "UDT_Ajustes_RPM".
+// Ojo: el DB no es remanente. Si HSC_OK se cambia solo online, vuelve a
+// FALSE al reiniciar la CPU. Para dejarlo fijo tras validar el HSC,
+// cambiar aqui HSC_OK := TRUE (o el valor de arranque en el editor del DB)
+// y volver a descargar.
+DATA_BLOCK "DB_Ajustes"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"UDT_Ajustes_RPM"
+
+BEGIN
+   HSC_OK := FALSE;
+   PPR := 400.0;
+
+END_DATA_BLOCK
+
+
+// Interfaz con el TP700. DB basado en el tipo "UDT_HMI_Motor".
+// No programar un MOVE permanente que ponga RPM_Consigna en cero.
+DATA_BLOCK "DB_HMI"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"UDT_HMI_Motor"
+
+BEGIN
+
+END_DATA_BLOCK
+
+
+// ---------------------------------------------------------------------
+// OPCIONAL - Intercambio con la PC de analisis (IA)
+// Acceso ESTANDAR (no optimizado) para que la PC lea/escriba por
+// direccion fija con PUT/GET (python-snap7). Con OPC UA tambien sirve.
+// Despues de generar: anotar el numero del DB (Propiedades > General)
+// y comprobar los desplazamientos en la columna Offset.
+// Borrar este bloque de la fuente si no se va a usar.
+// ---------------------------------------------------------------------
+DATA_BLOCK "DB_IA"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+NON_RETAIN
+   STRUCT
+      PLC_a_PC : "UDT_IA_PLC_a_PC";   // PLC escribe cada scan; la PC solo lee
+      PC_a_PLC : "UDT_IA_PC_a_PLC";   // La PC escribe; el PLC solo lo muestra
+   END_STRUCT;
+
+BEGIN
+
+END_DATA_BLOCK
