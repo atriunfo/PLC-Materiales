@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1090" width="1200" height="1090" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Pasos de carga con contactores y señal al PLC</title>
+  <defs>
+    <style>
+      .tc { fill:#1d3557; font-size:13px; text-anchor:middle; }
+      .sc { fill:#3d5a73; font-size:11px; text-anchor:middle; }
+      .s  { fill:#3d5a73; font-size:11.5px; }
+      .se { fill:#1d3557; font-size:11.5px; text-anchor:end; font-weight:700; }
+      .b  { font-weight:700; }
+      .h  { fill:#0b6e6e; font-size:18px; font-weight:700; }
+      .pt { font-size:14px; font-weight:700; }
+      .ln { stroke:#1d3557; stroke-width:2; fill:none; }
+      .pos { stroke:#b23a3a; stroke-width:2.4; fill:none; }
+      .neg { stroke:#2456a6; stroke-width:2.4; fill:none; }
+      .v24 { stroke:#c4620f; stroke-width:2.4; fill:none; }
+      .tor { fill:#f7f9fb; stroke:#5f6f7e; stroke-width:1.4; }
+      .enl { stroke:#1d3557; stroke-width:1.2; stroke-dasharray:3 3; fill:none; }
+      .panel { fill:#f6f8fa; stroke:#c5d0da; stroke-width:1.4; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1090" fill="#ffffff"/>
+  <rect width="1200" height="58" fill="#1d3557"/>
+  <text x="30" y="37" fill="#ffffff" font-size="22" font-weight="700">Pasos de carga con contactores y señal al PLC</text>
+  <text x="1170" y="35" fill="#f4a261" font-size="13" text-anchor="end">Práctica 2 · opción B · esquema de referencia</text>
+
+  <!-- ===================== 1. Componentes ===================== -->
+  <text class="h" x="30" y="92">1 · Cómo son los componentes</text>
+
+  <!-- Contactor (vista frontal) -->
+  <g font-size="10.5" font-weight="700" fill="#1d3557" text-anchor="middle">
+    <text x="105" y="118">A1</text><text x="145" y="118">1/L1</text><text x="185" y="118">3/L2</text><text x="225" y="118">5/L3</text><text x="265" y="118">13</text>
+  </g>
+  <rect x="80" y="125" width="230" height="190" rx="10" fill="#e4e9ee" stroke="#1d3557" stroke-width="1.6"/>
+  <rect x="80" y="125" width="230" height="40" rx="10" fill="#d3dae1"/>
+  <rect x="80" y="275" width="230" height="40" rx="10" fill="#d3dae1"/>
+  <g>
+    <circle class="tor" cx="105" cy="145" r="9"/><circle class="tor" cx="145" cy="145" r="9"/><circle class="tor" cx="185" cy="145" r="9"/><circle class="tor" cx="225" cy="145" r="9"/><circle class="tor" cx="265" cy="145" r="9"/>
+    <circle class="tor" cx="105" cy="295" r="9"/><circle class="tor" cx="145" cy="295" r="9"/><circle class="tor" cx="185" cy="295" r="9"/><circle class="tor" cx="225" cy="295" r="9"/><circle class="tor" cx="265" cy="295" r="9"/>
+  </g>
+  <g stroke="#5f6f7e" stroke-width="1.4">
+    <line x1="100" y1="145" x2="110" y2="145"/><line x1="105" y1="140" x2="105" y2="150"/>
+    <line x1="140" y1="145" x2="150" y2="145"/><line x1="145" y1="140" x2="145" y2="150"/>
+    <line x1="180" y1="145" x2="190" y2="145"/><line x1="185" y1="140" x2="185" y2="150"/>
+    <line x1="220" y1="145" x2="230" y2="145"/><line x1="225" y1="140" x2="225" y2="150"/>
+    <line x1="260" y1="145" x2="270" y2="145"/><line x1="265" y1="140" x2="265" y2="150"/>
+    <line x1="100" y1="295" x2="110" y2="295"/><line x1="105" y1="290" x2="105" y2="300"/>
+    <line x1="140" y1="295" x2="150" y2="295"/><line x1="145" y1="290" x2="145" y2="300"/>
+    <line x1="180" y1="295" x2="190" y2="295"/><line x1="185" y1="290" x2="185" y2="300"/>
+    <line x1="220" y1="295" x2="230" y2="295"/><line x1="225" y1="290" x2="225" y2="300"/>
+    <line x1="260" y1="295" x2="270" y2="295"/><line x1="265" y1="290" x2="265" y2="300"/>
+  </g>
+  <rect x="130" y="187" width="130" height="66" rx="6" fill="#ffffff" stroke="#c5d0da"/>
+  <text class="tc b" x="195" y="212" font-size="16">K1</text>
+  <text class="sc" x="195" y="229">contactor</text>
+  <text class="sc" x="195" y="244">bobina 24 V DC</text>
+  <g font-size="10.5" font-weight="700" fill="#1d3557" text-anchor="middle">
+    <text x="105" y="333">A2</text><text x="145" y="333">2/T1</text><text x="185" y="333">4/T2</text><text x="225" y="333">6/T3</text><text x="265" y="333">14</text>
+  </g>
+  <g class="s">
+    <text x="330" y="160" class="b" fill="#1d3557">Contactor (riel DIN)</text>
+    <text x="330" y="182">A1 – A2: bobina</text>
+    <text x="330" y="200">1-2, 3-4, 5-6: fuerza</text>
+    <text x="330" y="218">13-14: auxiliar NA → PLC</text>
+    <text x="330" y="240">Algunos traen 21-22 (NC) o</text>
+    <text x="330" y="256">un bloque auxiliar que se</text>
+    <text x="330" y="272">monta al frente.</text>
+  </g>
+
+  <!-- Selector 22 mm -->
+  <circle cx="640" cy="180" r="48" fill="#c9d1d9" stroke="#1d3557" stroke-width="1.6"/>
+  <circle cx="640" cy="180" r="34" fill="#1d3557"/>
+  <rect x="634" y="150" width="12" height="60" rx="5" fill="#f4a261" transform="rotate(40 640 180)"/>
+  <text class="tc b" x="596" y="126">0</text>
+  <text class="tc b" x="686" y="126">1</text>
+  <rect x="630" y="228" width="20" height="14" fill="#9aa8b5"/>
+  <rect x="605" y="242" width="70" height="62" rx="5" fill="#e4e9ee" stroke="#1d3557" stroke-width="1.4"/>
+  <circle class="tor" cx="623" cy="260" r="7"/><circle class="tor" cx="657" cy="260" r="7"/>
+  <text class="sc b" x="623" y="282" font-size="10">13</text>
+  <text class="sc b" x="657" y="282" font-size="10">14</text>
+  <text class="sc" x="640" y="297" font-size="10">NA</text>
+  <g class="s">
+    <text x="710" y="160" class="b" fill="#1d3557">Selector 22 mm, 2 posiciones</text>
+    <text x="710" y="182">0 = ese paso sin carga</text>
+    <text x="710" y="200">1 = energiza la bobina de K</text>
+    <text x="710" y="218">Bloque de contacto NA 13-14</text>
+    <text x="710" y="240">Solo maneja 24 V: la DC del</text>
+    <text x="710" y="256">generador la abre el contactor.</text>
+  </g>
+
+  <!-- Símbolos -->
+  <rect x="945" y="100" width="225" height="240" rx="8" fill="#f3f7fa" stroke="#d5dde5"/>
+  <text x="960" y="124" fill="#1d3557" class="b" font-size="13">Símbolos</text>
+  <line class="ln" x1="978" y1="138" x2="978" y2="148"/>
+  <rect x="964" y="148" width="28" height="20" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+  <line class="ln" x1="978" y1="168" x2="978" y2="178"/>
+  <text class="s" x="1005" y="162">bobina del contactor</text>
+  <line class="ln" x1="978" y1="196" x2="978" y2="206"/>
+  <circle cx="978" cy="209" r="3" fill="#1d3557"/>
+  <line x1="978" y1="209" x2="990" y2="231" stroke="#1d3557" stroke-width="2"/>
+  <circle cx="978" cy="235" r="3" fill="#1d3557"/>
+  <line class="ln" x1="978" y1="235" x2="978" y2="245"/>
+  <text class="s" x="1005" y="218">contacto NA</text>
+  <text class="s" x="1005" y="234">(abierto en reposo)</text>
+  <line class="enl" x1="964" y1="275" x2="994" y2="275"/>
+  <text class="s" x="1005" y="279">accionados juntos</text>
+  <text class="s" x="960" y="310">K = contactor · SEL = selector</text>
+  <text class="s" x="960" y="327">R = resistencia de carga</text>
+
+  <line x1="30" y1="362" x2="1170" y2="362" stroke="#d5dde5" stroke-width="1.5"/>
+
+  <!-- ===================== 2. Conexión ===================== -->
+  <text class="h" x="30" y="392">2 · Conexión (igual para los 4 pasos)</text>
+
+  <!-- Panel A: Mando 24 V -->
+  <rect class="panel" x="30" y="405" width="360" height="390" rx="10"/>
+  <text x="48" y="430" fill="#c4620f" class="pt">A · Mando (24 V DC)</text>
+  <text class="s" x="48" y="450">+24 V de una fuente aparte para bobinas</text>
+  <line class="v24" x1="60" y1="462" x2="360" y2="462"/>
+  <line class="neg" x1="60" y1="745" x2="360" y2="745"/>
+  <text class="s" x="48" y="765">0 V</text>
+  <g id="mando">
+    <circle cx="110" cy="462" r="3.5" fill="#c4620f"/>
+    <line class="ln" x1="110" y1="462" x2="110" y2="490"/>
+    <circle cx="110" cy="493" r="3" fill="#1d3557"/>
+    <line x1="110" y1="493" x2="123" y2="520" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="110" cy="525" r="3" fill="#1d3557"/>
+    <line class="ln" x1="110" y1="525" x2="110" y2="600"/>
+    <rect x="96" y="600" width="28" height="34" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+    <line class="ln" x1="110" y1="634" x2="110" y2="745"/>
+    <circle cx="110" cy="745" r="3.5" fill="#2456a6"/>
+    <text class="se" x="102" y="514">SEL1</text>
+    <text x="130" y="622" fill="#1d3557" font-size="12" font-weight="700">K1</text>
+  </g>
+  <g transform="translate(80,0)">
+    <circle cx="110" cy="462" r="3.5" fill="#c4620f"/>
+    <line class="ln" x1="110" y1="462" x2="110" y2="490"/>
+    <circle cx="110" cy="493" r="3" fill="#1d3557"/>
+    <line x1="110" y1="493" x2="123" y2="520" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="110" cy="525" r="3" fill="#1d3557"/>
+    <line class="ln" x1="110" y1="525" x2="110" y2="600"/>
+    <rect x="96" y="600" width="28" height="34" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+    <line class="ln" x1="110" y1="634" x2="110" y2="745"/>
+    <circle cx="110" cy="745" r="3.5" fill="#2456a6"/>
+    <text class="se" x="102" y="514">SEL2</text>
+    <text x="130" y="622" fill="#1d3557" font-size="12" font-weight="700">K2</text>
+  </g>
+  <g transform="translate(160,0)">
+    <circle cx="110" cy="462" r="3.5" fill="#c4620f"/>
+    <line class="ln" x1="110" y1="462" x2="110" y2="490"/>
+    <circle cx="110" cy="493" r="3" fill="#1d3557"/>
+    <line x1="110" y1="493" x2="123" y2="520" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="110" cy="525" r="3" fill="#1d3557"/>
+    <line class="ln" x1="110" y1="525" x2="110" y2="600"/>
+    <rect x="96" y="600" width="28" height="34" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+    <line class="ln" x1="110" y1="634" x2="110" y2="745"/>
+    <circle cx="110" cy="745" r="3.5" fill="#2456a6"/>
+    <text class="se" x="102" y="514">SEL3</text>
+    <text x="130" y="622" fill="#1d3557" font-size="12" font-weight="700">K3</text>
+  </g>
+  <g transform="translate(240,0)">
+    <line class="ln" x1="110" y1="462" x2="110" y2="490"/>
+    <circle cx="110" cy="493" r="3" fill="#1d3557"/>
+    <line x1="110" y1="493" x2="123" y2="520" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="110" cy="525" r="3" fill="#1d3557"/>
+    <line class="ln" x1="110" y1="525" x2="110" y2="600"/>
+    <rect x="96" y="600" width="28" height="34" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+    <line class="ln" x1="110" y1="634" x2="110" y2="745"/>
+    <text class="se" x="102" y="514">SEL4</text>
+    <text x="130" y="622" fill="#1d3557" font-size="12" font-weight="700">K4</text>
+  </g>
+  <text class="s" x="48" y="783">Bobinas con supresor (diodo) si no lo traen.</text>
+
+  <!-- Panel B: Fuerza -->
+  <rect class="panel" x="410" y="405" width="380" height="390" rx="10"/>
+  <text x="428" y="430" fill="#b23a3a" class="pt">B · Fuerza (generador DC)</text>
+  <text class="s" x="428" y="450">+ después de F1, Q1 y el amperímetro</text>
+  <line class="pos" x1="440" y1="462" x2="770" y2="462"/>
+  <line class="neg" x1="440" y1="745" x2="770" y2="745"/>
+  <text class="s" x="428" y="765">− (A2 del generador)</text>
+  <g id="fuerza">
+    <circle cx="490" cy="462" r="3.5" fill="#b23a3a"/>
+    <line class="ln" x1="490" y1="462" x2="490" y2="472"/>
+    <circle cx="490" cy="475" r="3" fill="#1d3557"/><line x1="490" y1="475" x2="502" y2="496" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="500" r="3" fill="#1d3557"/>
+    <line class="ln" x1="490" y1="500" x2="490" y2="510"/>
+    <circle cx="490" cy="513" r="3" fill="#1d3557"/><line x1="490" y1="513" x2="502" y2="534" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="538" r="3" fill="#1d3557"/>
+    <line class="ln" x1="490" y1="538" x2="490" y2="548"/>
+    <circle cx="490" cy="551" r="3" fill="#1d3557"/><line x1="490" y1="551" x2="502" y2="572" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="576" r="3" fill="#1d3557"/>
+    <line class="enl" x1="497" y1="485" x2="497" y2="562"/>
+    <line class="ln" x1="490" y1="576" x2="490" y2="610"/>
+    <path class="ln" d="M490,610 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="ln" x1="490" y1="690" x2="490" y2="745"/>
+    <circle cx="490" cy="745" r="3.5" fill="#2456a6"/>
+    <text class="se" x="482" y="530">K1</text>
+    <text x="506" y="655" fill="#1d3557" font-size="12" font-weight="700">R1</text>
+  </g>
+  <g transform="translate(85,0)">
+    <circle cx="490" cy="462" r="3.5" fill="#b23a3a"/>
+    <line class="ln" x1="490" y1="462" x2="490" y2="472"/>
+    <circle cx="490" cy="475" r="3" fill="#1d3557"/><line x1="490" y1="475" x2="502" y2="496" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="500" r="3" fill="#1d3557"/>
+    <line class="ln" x1="490" y1="500" x2="490" y2="510"/>
+    <circle cx="490" cy="513" r="3" fill="#1d3557"/><line x1="490" y1="513" x2="502" y2="534" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="538" r="3" fill="#1d3557"/>
+    <line class="ln" x1="490" y1="538" x2="490" y2="548"/>
+    <circle cx="490" cy="551" r="3" fill="#1d3557"/><line x1="490" y1="551" x2="502" y2="572" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="576" r="3" fill="#1d3557"/>
+    <line class="enl" x1="497" y1="485" x2="497" y2="562"/>
+    <line class="ln" x1="490" y1="576" x2="490" y2="610"/>
+    <path class="ln" d="M490,610 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="ln" x1="490" y1="690" x2="490" y2="745"/>
+    <circle cx="490" cy="745" r="3.5" fill="#2456a6"/>
+    <text class="se" x="482" y="530">K2</text>
+    <text x="506" y="655" fill="#1d3557" font-size="12" font-weight="700">R2</text>
+  </g>
+  <g transform="translate(170,0)">
+    <circle cx="490" cy="462" r="3.5" fill="#b23a3a"/>
+    <line class="ln" x1="490" y1="462" x2="490" y2="472"/>
+    <circle cx="490" cy="475" r="3" fill="#1d3557"/><line x1="490" y1="475" x2="502" y2="496" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="500" r="3" fill="#1d3557"/>
+    <line class="ln" x1="490" y1="500" x2="490" y2="510"/>
+    <circle cx="490" cy="513" r="3" fill="#1d3557"/><line x1="490" y1="513" x2="502" y2="534" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="538" r="3" fill="#1d3557"/>
+    <line class="ln" x1="490" y1="538" x2="490" y2="548"/>
+    <circle cx="490" cy="551" r="3" fill="#1d3557"/><line x1="490" y1="551" x2="502" y2="572" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="576" r="3" fill="#1d3557"/>
+    <line class="enl" x1="497" y1="485" x2="497" y2="562"/>
+    <line class="ln" x1="490" y1="576" x2="490" y2="610"/>
+    <path class="ln" d="M490,610 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="ln" x1="490" y1="690" x2="490" y2="745"/>
+    <circle cx="490" cy="745" r="3.5" fill="#2456a6"/>
+    <text class="se" x="482" y="530">K3</text>
+    <text x="506" y="655" fill="#1d3557" font-size="12" font-weight="700">R3</text>
+  </g>
+  <g transform="translate(255,0)">
+    <line class="ln" x1="490" y1="462" x2="490" y2="472"/>
+    <circle cx="490" cy="475" r="3" fill="#1d3557"/><line x1="490" y1="475" x2="502" y2="496" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="500" r="3" fill="#1d3557"/>
+    <line class="ln" x1="490" y1="500" x2="490" y2="510"/>
+    <circle cx="490" cy="513" r="3" fill="#1d3557"/><line x1="490" y1="513" x2="502" y2="534" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="538" r="3" fill="#1d3557"/>
+    <line class="ln" x1="490" y1="538" x2="490" y2="548"/>
+    <circle cx="490" cy="551" r="3" fill="#1d3557"/><line x1="490" y1="551" x2="502" y2="572" stroke="#1d3557" stroke-width="2"/><circle cx="490" cy="576" r="3" fill="#1d3557"/>
+    <line class="enl" x1="497" y1="485" x2="497" y2="562"/>
+    <line class="ln" x1="490" y1="576" x2="490" y2="610"/>
+    <path class="ln" d="M490,610 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="ln" x1="490" y1="690" x2="490" y2="745"/>
+    <text class="se" x="482" y="530">K4</text>
+    <text x="506" y="655" fill="#1d3557" font-size="12" font-weight="700">R4</text>
+  </g>
+  <text class="s" x="428" y="783">3 polos de K en serie (1-2, 3-4, 5-6): mejor corte en DC</text>
+
+  <!-- Panel C: Señal al PLC -->
+  <rect class="panel" x="810" y="405" width="360" height="390" rx="10"/>
+  <text x="828" y="430" fill="#0b6e6e" class="pt">C · Señal al PLC</text>
+  <text class="s" x="958" y="430">(caso 1M en L+, encoder NPN)</text>
+  <rect x="830" y="442" width="320" height="40" rx="4" fill="#e4e9ee" stroke="#1d3557" stroke-width="1.4"/>
+  <g font-size="10" font-weight="700" fill="#1d3557" text-anchor="middle">
+    <text x="860" y="457">1M</text><text x="920" y="457">I1.2</text><text x="980" y="457">I1.3</text><text x="1040" y="457">I1.4</text><text x="1100" y="457">I1.5</text>
+  </g>
+  <circle class="tor" cx="860" cy="470" r="6"/><circle class="tor" cx="920" cy="470" r="6"/><circle class="tor" cx="980" cy="470" r="6"/><circle class="tor" cx="1040" cy="470" r="6"/><circle class="tor" cx="1100" cy="470" r="6"/>
+  <line class="v24" x1="860" y1="476" x2="860" y2="515"/>
+  <text class="sc" x="860" y="530" fill="#c4620f">a L+ 24 V</text>
+  <text class="sc" x="860" y="544" fill="#c4620f">de la CPU</text>
+  <g id="senal">
+    <line class="ln" x1="920" y1="476" x2="920" y2="565"/>
+    <circle cx="920" cy="568" r="3" fill="#1d3557"/><line x1="920" y1="568" x2="932" y2="592" stroke="#1d3557" stroke-width="2"/><circle cx="920" cy="597" r="3" fill="#1d3557"/>
+    <line class="ln" x1="920" y1="597" x2="920" y2="690"/>
+    <circle cx="920" cy="690" r="3.5" fill="#2456a6"/>
+    <text class="se" x="913" y="588">K1</text>
+  </g>
+  <g transform="translate(60,0)">
+    <line class="ln" x1="920" y1="476" x2="920" y2="565"/>
+    <circle cx="920" cy="568" r="3" fill="#1d3557"/><line x1="920" y1="568" x2="932" y2="592" stroke="#1d3557" stroke-width="2"/><circle cx="920" cy="597" r="3" fill="#1d3557"/>
+    <line class="ln" x1="920" y1="597" x2="920" y2="690"/>
+    <circle cx="920" cy="690" r="3.5" fill="#2456a6"/>
+    <text class="se" x="913" y="588">K2</text>
+  </g>
+  <g transform="translate(120,0)">
+    <line class="ln" x1="920" y1="476" x2="920" y2="565"/>
+    <circle cx="920" cy="568" r="3" fill="#1d3557"/><line x1="920" y1="568" x2="932" y2="592" stroke="#1d3557" stroke-width="2"/><circle cx="920" cy="597" r="3" fill="#1d3557"/>
+    <line class="ln" x1="920" y1="597" x2="920" y2="690"/>
+    <circle cx="920" cy="690" r="3.5" fill="#2456a6"/>
+    <text class="se" x="913" y="588">K3</text>
+  </g>
+  <g transform="translate(180,0)">
+    <line class="ln" x1="920" y1="476" x2="920" y2="565"/>
+    <circle cx="920" cy="568" r="3" fill="#1d3557"/><line x1="920" y1="568" x2="932" y2="592" stroke="#1d3557" stroke-width="2"/><circle cx="920" cy="597" r="3" fill="#1d3557"/>
+    <line class="ln" x1="920" y1="597" x2="920" y2="690"/>
+    <text class="se" x="913" y="588">K4</text>
+  </g>
+  <line class="neg" x1="920" y1="690" x2="1100" y2="690"/>
+  <text class="sc" x="1010" y="708">M (0 V) de la CPU</text>
+  <text class="sc" x="1010" y="724">auxiliares 13-14 (NA) de K1…K4</text>
+  <rect x="826" y="738" width="328" height="46" rx="6" fill="#fff4e8" stroke="#e07a1f" stroke-width="1.2"/>
+  <text class="s" x="838" y="757">Si 1M está en M (0 V): el contacto va de L+ a</text>
+  <text class="s" x="838" y="774">la entrada, igual que el pulsador de Marcha (I0.4).</text>
+
+  <line x1="30" y1="812" x2="1170" y2="812" stroke="#d5dde5" stroke-width="1.5"/>
+
+  <!-- ===================== 3. Correspondencia ===================== -->
+  <text class="h" x="30" y="842">3 · Correspondencia</text>
+  <rect x="30" y="856" width="610" height="24" fill="#1d3557"/>
+  <g fill="#ffffff" font-size="12" font-weight="700">
+    <text x="42" y="873">Paso</text><text x="102" y="873">Selector</text><text x="192" y="873">Contactor</text><text x="292" y="873">Resistencia</text><text x="402" y="873">Entrada PLC</text><text x="512" y="873">Etiqueta TIA</text>
+  </g>
+  <g font-size="12.5" fill="#1d3557">
+    <rect x="30" y="880" width="610" height="22" fill="#f3f7fa"/>
+    <text x="42" y="896">25 %</text><text x="102" y="896">SEL1</text><text x="192" y="896">K1</text><text x="292" y="896">R1</text><text x="402" y="896">%I1.2</text><text x="512" y="896">DI_Carga_S1</text>
+    <text x="42" y="918">25 %</text><text x="102" y="918">SEL2</text><text x="192" y="918">K2</text><text x="292" y="918">R2</text><text x="402" y="918">%I1.3</text><text x="512" y="918">DI_Carga_S2</text>
+    <rect x="30" y="924" width="610" height="22" fill="#f3f7fa"/>
+    <text x="42" y="940">25 %</text><text x="102" y="940">SEL3</text><text x="192" y="940">K3</text><text x="292" y="940">R3</text><text x="402" y="940">%I1.4</text><text x="512" y="940">DI_Carga_S3</text>
+    <text x="42" y="962">25 %</text><text x="102" y="962">SEL4</text><text x="192" y="962">K4</text><text x="292" y="962">R4</text><text x="402" y="962">%I1.5</text><text x="512" y="962">DI_Carga_S4</text>
+  </g>
+  <text class="s" x="30" y="990">Nivel de carga = contactos cerrados × 25 % (las cuatro resistencias son iguales).</text>
+
+  <rect x="670" y="830" width="500" height="196" rx="8" fill="#f3f7fa" stroke="#d5dde5"/>
+  <text x="688" y="856" fill="#0b6e6e" font-size="15" font-weight="700">Notas</text>
+  <g font-size="12.5" fill="#1d3557">
+    <text x="688" y="882">• El auxiliar 13-14 indica si el contactor cerró de verdad.</text>
+    <text x="688" y="904">• Nunca usar el mismo contacto para la DC y para el PLC.</text>
+    <text x="688" y="926">• Cable de señal 0.5–0.75 mm², separado de la fuerza.</text>
+    <text x="688" y="948">• Bobinas con fuente de 24 V aparte (la de la CPU es de 400 mA).</text>
+    <text x="688" y="970">• Contactores con capacidad en DC: revisar la hoja (DC-1).</text>
+    <text x="688" y="992">• Al principio, cambiar pasos con el motor detenido.</text>
+  </g>
+
+  <text x="600" y="1076" fill="#7a8a99" font-size="11" text-anchor="middle">TECNM Campus Culiacán · Laboratorio de Automatización · Esquema de referencia: verificar con las hojas de datos de los equipos antes de energizar.</text>
+</svg>
