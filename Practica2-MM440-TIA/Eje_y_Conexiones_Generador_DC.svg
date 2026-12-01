@@ -1,0 +1,341 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1160" width="1200" height="1160" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Eje de los motores y conexiones del generador DC con las resistencias</title>
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d3557"/>
+    </marker>
+    <style>
+      .t  { fill:#1d3557; font-size:13px; }
+      .tc { fill:#1d3557; font-size:13px; text-anchor:middle; }
+      .s  { fill:#3d5a73; font-size:11px; }
+      .sc { fill:#3d5a73; font-size:11px; text-anchor:middle; }
+      .se { fill:#3d5a73; font-size:11px; text-anchor:end; }
+      .b  { font-weight:700; }
+      .h  { fill:#0b6e6e; font-size:18px; font-weight:700; }
+      .ln { stroke:#1d3557; stroke-width:2; fill:none; }
+      .pos { stroke:#b23a3a; stroke-width:2.4; fill:none; }
+      .neg { stroke:#2456a6; stroke-width:2.4; fill:none; }
+      .pe  { stroke:#2a9d4b; stroke-width:2.4; fill:none; }
+      .campo { stroke:#7a4fb0; stroke-width:2.2; fill:none; }
+      .pt { fill:#1d3557; }
+      .guia { stroke:#3d5a73; stroke-width:1; fill:none; }
+      .metal { fill:#b8c4cf; stroke:#1d3557; stroke-width:1.4; }
+      .cuerpo { fill:#eef2f6; stroke:#1d3557; stroke-width:1.6; }
+      .eje { fill:#8d9aa6; stroke:#5f6f7e; stroke-width:1; }
+      .guarda { fill:none; stroke:#e07a1f; stroke-width:2; stroke-dasharray:7 5; }
+      .globo { fill:#ffffff; stroke:#1d3557; stroke-width:1.4; }
+      .ng { fill:#1d3557; font-size:11px; font-weight:700; text-anchor:middle; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="1160" fill="#ffffff"/>
+
+  <!-- Encabezado -->
+  <rect x="0" y="0" width="1200" height="58" fill="#1d3557"/>
+  <text x="30" y="37" fill="#ffffff" font-size="22" font-weight="700">Eje de los motores y conexiones del generador DC</text>
+  <text x="1170" y="35" fill="#f4a261" font-size="13" text-anchor="end">Práctica 2 · esquema de referencia</text>
+
+  <!-- ===================== 1. Eje (vista lateral) ===================== -->
+  <text class="h" x="30" y="92">1 · Eje de los motores (vista lateral)</text>
+
+  <!-- Línea de centro común -->
+  <line x1="80" y1="300" x2="985" y2="300" stroke="#b0bcc7" stroke-width="1.2" stroke-dasharray="14 4 3 4"/>
+
+  <!-- Placa base y anclas -->
+  <rect x="70" y="392" width="920" height="18" fill="#9aa8b5" stroke="#5f6f7e"/>
+  <rect x="84" y="384" width="10" height="32" fill="#4a5a6a"/>
+  <rect x="966" y="384" width="10" height="32" fill="#4a5a6a"/>
+
+  <!-- Motor trifásico -->
+  <rect x="95" y="255" width="32" height="90" rx="10" fill="#dfe6ec" stroke="#1d3557" stroke-width="1.4"/>
+  <rect class="cuerpo" x="125" y="240" width="230" height="120" rx="12"/>
+  <g stroke="#c5d0da" stroke-width="1.2">
+    <line x1="145" y1="246" x2="145" y2="354"/><line x1="161" y1="246" x2="161" y2="354"/>
+    <line x1="177" y1="246" x2="177" y2="354"/><line x1="193" y1="246" x2="193" y2="354"/>
+    <line x1="209" y1="246" x2="209" y2="354"/><line x1="225" y1="246" x2="225" y2="354"/>
+    <line x1="241" y1="246" x2="241" y2="354"/><line x1="257" y1="246" x2="257" y2="354"/>
+    <line x1="273" y1="246" x2="273" y2="354"/><line x1="289" y1="246" x2="289" y2="354"/>
+    <line x1="305" y1="246" x2="305" y2="354"/><line x1="321" y1="246" x2="321" y2="354"/>
+    <line x1="337" y1="246" x2="337" y2="354"/>
+  </g>
+  <rect x="150" y="360" width="60" height="32" fill="#cfd8e0" stroke="#1d3557" stroke-width="1.2"/>
+  <rect x="270" y="360" width="60" height="32" fill="#cfd8e0" stroke="#1d3557" stroke-width="1.2"/>
+  <rect x="205" y="218" width="60" height="22" rx="3" fill="#dfe6ec" stroke="#1d3557" stroke-width="1.2"/>
+  <text class="sc" x="235" y="233" font-size="10">U V W</text>
+  <rect x="170" y="281" width="140" height="40" rx="6" fill="#ffffff"/>
+  <text class="tc b" x="240" y="298" font-size="12">Motor trifásico</text>
+  <text class="sc" x="240" y="314">1 HP · 1750 rpm</text>
+
+  <!-- Eje del trifásico -->
+  <rect class="eje" x="355" y="292" width="80" height="16"/>
+
+  <!-- Acoplamiento de mandíbulas con araña -->
+  <rect class="metal" x="432" y="270" width="40" height="60" rx="4"/>
+  <rect x="472" y="276" width="10" height="48" fill="#f4a261" stroke="#1d3557" stroke-width="1.2"/>
+  <rect class="metal" x="482" y="270" width="40" height="60" rx="4"/>
+  <rect x="437" y="289" width="30" height="4" fill="#1d3557"/>
+  <rect x="487" y="289" width="30" height="4" fill="#1d3557"/>
+  <rect class="guarda" x="418" y="255" width="118" height="90" rx="6"/>
+
+  <!-- Eje del generador -->
+  <rect class="eje" x="522" y="292" width="78" height="16"/>
+
+  <!-- Motor DC (generador) -->
+  <rect class="cuerpo" x="598" y="248" width="230" height="106" rx="12"/>
+  <rect x="620" y="354" width="60" height="26" fill="#cfd8e0" stroke="#1d3557" stroke-width="1.2"/>
+  <rect x="750" y="354" width="60" height="26" fill="#cfd8e0" stroke="#1d3557" stroke-width="1.2"/>
+  <rect x="620" y="380" width="60" height="12" fill="#f4a261" stroke="#1d3557" stroke-width="1"/>
+  <rect x="750" y="380" width="60" height="12" fill="#f4a261" stroke="#1d3557" stroke-width="1"/>
+  <rect x="683" y="222" width="80" height="26" rx="3" fill="#dfe6ec" stroke="#1d3557" stroke-width="1.2"/>
+  <text class="sc" x="723" y="239" font-size="10">A1 A2 (F1 F2)</text>
+  <rect x="643" y="281" width="140" height="40" rx="6" fill="#ffffff"/>
+  <text class="tc b" x="713" y="298" font-size="12">Motor DC (generador)</text>
+  <text class="sc" x="713" y="314">~1 HP</text>
+
+  <!-- Cables del generador hacia la caja de resistencias -->
+  <line class="ln" x1="723" y1="222" x2="723" y2="180" marker-end="url(#fl)"/>
+  <text class="sc" x="723" y="168">A1, A2 (F1, F2) → caja de resistencias (sección 2)</text>
+
+  <!-- Eje trasero, acople de encoder y encoder -->
+  <rect class="eje" x="828" y="295" width="44" height="10"/>
+  <rect x="872" y="287" width="26" height="26" rx="2" fill="#fde2c8" stroke="#1d3557" stroke-width="1.2"/>
+  <g stroke="#c4620f" stroke-width="1.2">
+    <line x1="877" y1="289" x2="877" y2="311"/><line x1="882" y1="289" x2="882" y2="311"/>
+    <line x1="887" y1="289" x2="887" y2="311"/><line x1="892" y1="289" x2="892" y2="311"/>
+  </g>
+  <rect class="cuerpo" x="898" y="268" width="62" height="64" rx="6"/>
+  <text class="tc b" x="929" y="304" font-size="11">ENC</text>
+  <path d="M929,332 V346 H832 V326" stroke="#4a5a6a" stroke-width="4" fill="none"/>
+  <line class="ln" x1="929" y1="268" x2="929" y2="204" marker-end="url(#fl)"/>
+  <text class="sc" x="929" y="180">a I0.0 del PLC</text>
+  <text class="sc" x="929" y="194">(cable apantallado)</text>
+
+  <!-- Globos -->
+  <g>
+    <line class="guia" x1="150" y1="200" x2="170" y2="240"/><circle class="globo" cx="150" cy="190" r="10"/><text class="ng" x="150" y="194">1</text>
+    <line class="guia" x1="410" y1="210" x2="445" y2="270"/><circle class="globo" cx="410" cy="200" r="10"/><text class="ng" x="410" y="204">2</text>
+    <line class="guia" x1="477" y1="185" x2="477" y2="276"/><circle class="globo" cx="477" cy="175" r="10"/><text class="ng" x="477" y="179">3</text>
+    <line class="guia" x1="560" y1="222" x2="536" y2="257"/><circle class="globo" cx="565" cy="213" r="10"/><text class="ng" x="565" y="217">4</text>
+    <line class="guia" x1="630" y1="210" x2="642" y2="248"/><circle class="globo" cx="628" cy="200" r="10"/><text class="ng" x="628" y="204">5</text>
+    <line class="guia" x1="785" y1="213" x2="763" y2="232"/><circle class="globo" cx="792" cy="205" r="10"/><text class="ng" x="792" y="209">6</text>
+    <line class="guia" x1="705" y1="372" x2="681" y2="386"/><line class="guia" x1="725" y1="372" x2="749" y2="386"/><circle class="globo" cx="715" cy="368" r="10"/><text class="ng" x="715" y="372">7</text>
+    <line class="guia" x1="863" y1="250" x2="883" y2="287"/><circle class="globo" cx="858" cy="240" r="10"/><text class="ng" x="858" y="244">8</text>
+    <line class="guia" x1="972" y1="250" x2="958" y2="270"/><circle class="globo" cx="978" cy="240" r="10"/><text class="ng" x="978" y="244">9</text>
+    <line class="guia" x1="880" y1="362" x2="880" y2="348"/><circle class="globo" cx="880" cy="372" r="10"/><text class="ng" x="880" y="376">10</text>
+    <line class="guia" x1="560" y1="425" x2="560" y2="410"/><circle class="globo" cx="560" cy="435" r="10"/><text class="ng" x="560" y="439">11</text>
+  </g>
+
+  <!-- Lista de partes -->
+  <rect x="1010" y="100" width="178" height="290" rx="8" fill="#f3f7fa" stroke="#d5dde5"/>
+  <text class="t b" x="1024" y="124">Partes</text>
+  <g font-size="11" fill="#1d3557">
+    <circle class="globo" cx="1030" cy="145" r="8"/><text class="ng" x="1030" y="149" font-size="9">1</text><text x="1044" y="149">Motor trifásico 1 HP</text>
+    <circle class="globo" cx="1030" cy="167" r="8"/><text class="ng" x="1030" y="171" font-size="9">2</text><text x="1044" y="171">Maza con cuña</text>
+    <circle class="globo" cx="1030" cy="189" r="8"/><text class="ng" x="1030" y="193" font-size="9">3</text><text x="1044" y="193">Araña elastomérica</text>
+    <circle class="globo" cx="1030" cy="211" r="8"/><text class="ng" x="1030" y="215" font-size="9">4</text><text x="1044" y="215">Guarda NOM-004-STPS</text>
+    <circle class="globo" cx="1030" cy="233" r="8"/><text class="ng" x="1030" y="237" font-size="9">5</text><text x="1044" y="237">Motor DC (generador)</text>
+    <circle class="globo" cx="1030" cy="255" r="8"/><text class="ng" x="1030" y="259" font-size="9">6</text><text x="1044" y="259">Bornes A1 A2 (F1 F2)</text>
+    <circle class="globo" cx="1030" cy="277" r="8"/><text class="ng" x="1030" y="281" font-size="9">7</text><text x="1044" y="281">Calzas (igualar altura)</text>
+    <circle class="globo" cx="1030" cy="299" r="8"/><text class="ng" x="1030" y="303" font-size="9">8</text><text x="1044" y="303">Acople de encoder</text>
+    <circle class="globo" cx="1030" cy="321" r="8"/><text class="ng" x="1030" y="325" font-size="9">9</text><text x="1044" y="325">Encoder 400 p/rev</text>
+    <circle class="globo" cx="1030" cy="343" r="8"/><text class="ng" x="1030" y="347" font-size="8">10</text><text x="1044" y="347">Soporte del encoder</text>
+    <circle class="globo" cx="1030" cy="365" r="8"/><text class="ng" x="1030" y="369" font-size="8">11</text><text x="1044" y="369">Placa base común</text>
+  </g>
+
+  <!-- Alineación -->
+  <rect x="40" y="466" width="70" height="10" fill="#8d9aa6"/>
+  <rect x="116" y="474" width="70" height="10" fill="#8d9aa6"/>
+  <text class="sc" x="113" y="502">paralela</text>
+  <rect x="220" y="470" width="70" height="10" fill="#8d9aa6"/>
+  <polygon points="296,470 366,460 367,470 297,480" fill="#8d9aa6"/>
+  <text class="sc" x="293" y="502">angular</text>
+  <text class="t b" x="400" y="468">Alineación</text>
+  <text class="s" x="400" y="486">Revisar desalineación paralela y angular con regla y calibrador de hojas (o reloj comparador).</text>
+  <text class="s" x="400" y="501">Separación entre mazas y tolerancias: según el fabricante del acoplamiento. Apretar anclas y volver a revisar.</text>
+
+  <line x1="30" y1="520" x2="1170" y2="520" stroke="#d5dde5" stroke-width="1.5"/>
+
+  <!-- ===================== 2. Conexiones eléctricas ===================== -->
+  <g transform="translate(0,12)">
+  <text class="h" x="30" y="540">2 · Conexiones del motor DC con las resistencias</text>
+
+  <!-- Caja de bornes del motor DC -->
+  <rect x="40" y="570" width="210" height="225" rx="8" fill="#f3f7fa" stroke="#1d3557" stroke-width="1.6"/>
+  <text class="tc b" x="145" y="592">Caja de bornes</text>
+  <text class="sc" x="145" y="607">del motor DC</text>
+  <circle cx="222" cy="630" r="6" fill="#ffffff" stroke="#2a9d4b" stroke-width="2.4"/>
+  <circle cx="222" cy="665" r="6" fill="#ffffff" stroke="#b23a3a" stroke-width="2.4"/>
+  <circle cx="222" cy="700" r="6" fill="#ffffff" stroke="#2456a6" stroke-width="2.4"/>
+  <circle cx="222" cy="740" r="6" fill="#ffffff" stroke="#7a4fb0" stroke-width="2.2"/>
+  <circle cx="222" cy="775" r="6" fill="#ffffff" stroke="#7a4fb0" stroke-width="2.2"/>
+  <text class="se" x="208" y="634" fill="#2a9d4b">PE (carcasa)</text>
+  <text class="se b" x="208" y="669">A1 (+) armadura</text>
+  <text class="se b" x="208" y="704">A2 (−) armadura</text>
+  <text class="se" x="208" y="744">F1 campo *</text>
+  <text class="se" x="208" y="779">F2 campo *</text>
+
+  <!-- Cables a la caja de resistencias -->
+  <text class="sc" x="308" y="620">cable 14 AWG, 600 V</text>
+  <line class="pe"  x1="228" y1="630" x2="388" y2="630"/>
+  <line class="pos" x1="228" y1="665" x2="388" y2="665"/>
+  <line class="neg" x1="228" y1="700" x2="388" y2="700"/>
+
+  <!-- Campo (opcional) -->
+  <polyline class="campo" points="228,740 300,740 300,850"/>
+  <polyline class="campo" points="228,775 270,775 270,850"/>
+  <rect x="60" y="850" width="270" height="76" rx="8" fill="#f6f1fb" stroke="#7a4fb0" stroke-width="1.6"/>
+  <circle cx="300" cy="850" r="4" fill="#7a4fb0"/>
+  <circle cx="270" cy="850" r="4" fill="#7a4fb0"/>
+  <text class="s" x="306" y="866" fill="#7a4fb0">+</text>
+  <text class="s" x="256" y="866" fill="#7a4fb0">−</text>
+  <text class="tc b" x="160" y="874" font-size="12">Fuente DC de campo</text>
+  <text class="sc" x="160" y="891">tensión de campo de placa,</text>
+  <text class="sc" x="160" y="906">con fusible e interruptor Q2</text>
+  <text class="s" x="60" y="944">* Solo si el motor DC tiene campo. Imán permanente: no tiene F1–F2.</text>
+
+  <!-- Caja de resistencias -->
+  <rect x="375" y="570" width="635" height="340" rx="8" fill="#fafbfc" stroke="#7a8a99" stroke-width="1.6"/>
+  <text class="tc" x="692" y="592" fill="#c4620f" font-size="12.5">Caja de resistencias: metálica, ventilada y aterrizada</text>
+
+  <!-- Bornera X1 -->
+  <rect x="388" y="615" width="24" height="100" rx="3" fill="#e8edf2" stroke="#1d3557" stroke-width="1.2"/>
+  <text class="sc b" x="400" y="609">X1</text>
+  <circle cx="400" cy="630" r="4" fill="#2a9d4b"/>
+  <circle cx="400" cy="665" r="4" fill="#b23a3a"/>
+  <circle cx="400" cy="700" r="4" fill="#2456a6"/>
+
+  <!-- Tierra de la caja -->
+  <polyline class="pe" points="412,630 440,630 440,642"/>
+  <line x1="430" y1="642" x2="450" y2="642" stroke="#2a9d4b" stroke-width="2"/>
+  <line x1="434" y1="647" x2="446" y2="647" stroke="#2a9d4b" stroke-width="2"/>
+  <line x1="438" y1="652" x2="442" y2="652" stroke="#2a9d4b" stroke-width="2"/>
+  <text class="s" x="456" y="640" fill="#2a9d4b">PE a la caja</text>
+
+  <!-- + : X1:1 → F1 → Q1 → A → barra + -->
+  <line class="pos" x1="412" y1="665" x2="435" y2="665"/>
+  <rect x="435" y="657" width="45" height="16" rx="2" fill="#ffffff" stroke="#b23a3a" stroke-width="2"/>
+  <line x1="435" y1="665" x2="480" y2="665" stroke="#b23a3a" stroke-width="1.2"/>
+  <text class="sc" x="457" y="688" font-size="10"><tspan font-weight="700">F1</tspan> fusible DC</text>
+  <line class="pos" x1="480" y1="665" x2="526" y2="665"/>
+  <circle cx="530" cy="665" r="3.5" fill="#b23a3a"/>
+  <line x1="530" y1="665" x2="562" y2="648" stroke="#b23a3a" stroke-width="2.4"/>
+  <circle cx="568" cy="665" r="3.5" fill="#b23a3a"/>
+  <line class="pos" x1="572" y1="665" x2="594" y2="665"/>
+  <circle cx="608" cy="665" r="14" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+  <text class="tc b" x="608" y="670">A</text>
+  <line class="pos" x1="622" y1="665" x2="950" y2="665"/>
+  <text class="s b" x="632" y="657" fill="#b23a3a">+</text>
+
+  <!-- − : X1:2 → Q1 → barra − -->
+  <line class="neg" x1="412" y1="700" x2="526" y2="700"/>
+  <circle cx="530" cy="700" r="3.5" fill="#2456a6"/>
+  <line x1="530" y1="700" x2="562" y2="683" stroke="#2456a6" stroke-width="2.4"/>
+  <circle cx="568" cy="700" r="3.5" fill="#2456a6"/>
+  <polyline class="neg" points="572,700 585,700 585,860 950,860"/>
+  <text class="s b" x="596" y="852" fill="#2456a6">−</text>
+  <line x1="546" y1="657" x2="546" y2="692" stroke="#1d3557" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text class="sc b" x="548" y="640">Q1</text>
+  <text class="sc" x="538" y="722" font-size="10">bipolar para DC</text>
+
+  <!-- Voltímetro -->
+  <line class="ln" x1="655" y1="665" x2="655" y2="746"/>
+  <circle cx="655" cy="760" r="14" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+  <text class="tc b" x="655" y="765">V</text>
+  <line class="ln" x1="655" y1="774" x2="655" y2="860"/>
+  <circle cx="655" cy="665" r="3.5" class="pt"/>
+  <circle cx="655" cy="860" r="3.5" class="pt"/>
+
+  <!-- Ramas S1-R1 ... S4-R4 -->
+  <g id="r1">
+    <circle cx="725" cy="665" r="3.5" class="pt"/>
+    <line class="ln" x1="725" y1="665" x2="725" y2="690"/>
+    <circle cx="725" cy="693" r="3" class="pt"/>
+    <line x1="725" y1="693" x2="740" y2="718" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="725" cy="723" r="3" class="pt"/>
+    <line class="ln" x1="725" y1="723" x2="725" y2="735"/>
+    <path class="ln" d="M725,735 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="ln" x1="725" y1="815" x2="725" y2="860"/>
+    <circle cx="725" cy="860" r="3.5" class="pt"/>
+    <text class="t b" x="716" y="714" text-anchor="end" font-size="12">S1</text>
+    <text class="t b" x="739" y="780" font-size="12">R1</text>
+  </g>
+  <g transform="translate(75,0)">
+    <circle cx="725" cy="665" r="3.5" class="pt"/>
+    <line class="ln" x1="725" y1="665" x2="725" y2="690"/>
+    <circle cx="725" cy="693" r="3" class="pt"/>
+    <line x1="725" y1="693" x2="740" y2="718" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="725" cy="723" r="3" class="pt"/>
+    <line class="ln" x1="725" y1="723" x2="725" y2="735"/>
+    <path class="ln" d="M725,735 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="ln" x1="725" y1="815" x2="725" y2="860"/>
+    <circle cx="725" cy="860" r="3.5" class="pt"/>
+    <text class="t b" x="716" y="714" text-anchor="end" font-size="12">S2</text>
+    <text class="t b" x="739" y="780" font-size="12">R2</text>
+  </g>
+  <g transform="translate(150,0)">
+    <circle cx="725" cy="665" r="3.5" class="pt"/>
+    <line class="ln" x1="725" y1="665" x2="725" y2="690"/>
+    <circle cx="725" cy="693" r="3" class="pt"/>
+    <line x1="725" y1="693" x2="740" y2="718" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="725" cy="723" r="3" class="pt"/>
+    <line class="ln" x1="725" y1="723" x2="725" y2="735"/>
+    <path class="ln" d="M725,735 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="ln" x1="725" y1="815" x2="725" y2="860"/>
+    <circle cx="725" cy="860" r="3.5" class="pt"/>
+    <text class="t b" x="716" y="714" text-anchor="end" font-size="12">S3</text>
+    <text class="t b" x="739" y="780" font-size="12">R3</text>
+  </g>
+  <g transform="translate(225,0)">
+    <line class="ln" x1="725" y1="665" x2="725" y2="690"/>
+    <circle cx="725" cy="693" r="3" class="pt"/>
+    <line x1="725" y1="693" x2="740" y2="718" stroke="#1d3557" stroke-width="2"/>
+    <circle cx="725" cy="723" r="3" class="pt"/>
+    <line class="ln" x1="725" y1="723" x2="725" y2="735"/>
+    <path class="ln" d="M725,735 l10,5 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-10,5"/>
+    <line class="ln" x1="725" y1="815" x2="725" y2="860"/>
+    <text class="t b" x="716" y="714" text-anchor="end" font-size="12">S4</text>
+    <text class="t b" x="739" y="780" font-size="12">R4</text>
+  </g>
+
+  <text class="s" x="390" y="886">R1–R4: 200 Ω, 300 W, de alambre (vitrificadas), separadas y montadas para que suba el aire caliente.</text>
+  <text class="s" x="390" y="902">Junto a las resistencias: cable con aislamiento para alta temperatura (silicón o fibra de vidrio).</text>
+
+  <!-- Valores de ejemplo -->
+  <rect x="1020" y="570" width="168" height="210" rx="8" fill="#f3f7fa" stroke="#d5dde5"/>
+  <text class="t b" x="1032" y="592" font-size="12">Ejemplo: 180 V</text>
+  <text class="s" x="1032" y="607">a 1750 rpm</text>
+  <g font-size="10.5" fill="#1d3557">
+    <text x="1032" y="630" font-weight="700">Cerrados → I · P · carga</text>
+    <text x="1032" y="650">S1 → 0.9 A · 160 W · 25 %</text>
+    <text x="1032" y="670">S1–S2 → 1.8 A · 320 W · 50 %</text>
+    <text x="1032" y="690">S1–S3 → 2.7 A · 490 W · 75 %</text>
+    <text x="1032" y="710">S1–S4 → 3.6 A · 650 W · 100 %</text>
+  </g>
+  <text class="s" x="1032" y="738">Recalcular con la placa.</text>
+  <text class="s" x="1032" y="754">I total ≤ I nominal</text>
+  <text class="s" x="1032" y="769">de armadura.</text>
+
+  <!-- Notas -->
+  <rect x="30" y="960" width="565" height="150" rx="8" fill="#f3f7fa" stroke="#d5dde5"/>
+  <text x="46" y="984" fill="#0b6e6e" font-size="15" font-weight="700">Cableado</text>
+  <g font-size="12" fill="#1d3557">
+    <text x="46" y="1008">• 14 AWG (2.1 mm²) basta para 3.6 A; aislamiento para 600 V.</text>
+    <text x="46" y="1028">• Rojo = +, azul = −, verde/amarillo = tierra (PE). Marcar A1 y A2 en ambos extremos.</text>
+    <text x="46" y="1048">• Q1 bipolar para corriente directa: abre + y − a la vez.</text>
+    <text x="46" y="1068">• F1: fusible para DC, de valor ≤ corriente nominal de armadura.</text>
+    <text x="46" y="1088">• Aterrizar las carcasas de ambos motores, la placa base y la caja.</text>
+  </g>
+
+  <rect x="610" y="960" width="560" height="150" rx="8" fill="#fff4e8" stroke="#e07a1f" stroke-width="1.6"/>
+  <text x="626" y="984" fill="#c4620f" font-size="15" font-weight="700">Seguridad</text>
+  <g font-size="12" fill="#1d3557">
+    <text x="626" y="1008">• Nunca poner A1–A2 en corto con el eje girando.</text>
+    <text x="626" y="1028">• Hay tensión en A1–A2 siempre que el eje gira, también al frenar.</text>
+    <text x="626" y="1048">• Conmutar S1–S4 con el motor detenido, o con interruptores para DC.</text>
+    <text x="626" y="1068">• En reversa (Q0.1) se invierte la polaridad de A1–A2.</text>
+    <text x="626" y="1088">• Montar la guarda antes de energizar; no tocar ejes ni acoples girando.</text>
+  </g>
+  </g>
+
+  <text x="600" y="1148" fill="#7a8a99" font-size="11" text-anchor="middle">TECNM Campus Culiacán · Laboratorio de Automatización · Esquema de referencia: verificar valores y protecciones con la placa de los equipos antes de energizar.</text>
+</svg>
