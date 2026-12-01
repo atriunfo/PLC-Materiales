@@ -21,7 +21,7 @@
 
   <rect width="1200" height="1090" fill="#ffffff"/>
   <rect width="1200" height="58" fill="#1d3557"/>
-  <text x="30" y="37" fill="#ffffff" font-size="22" font-weight="700">Pasos de carga con contactores y señal al PLC</text>
+  <text x="30" y="37" fill="#ffffff" font-size="22" font-weight="700">Contactores y señal al PLC · 1M a +24 V</text>
   <text x="1170" y="35" fill="#f4a261" font-size="13" text-anchor="end">Práctica 2 · opción B · esquema de referencia</text>
 
   <!-- ===================== 1. Componentes ===================== -->
@@ -111,6 +111,8 @@
 
   <!-- ===================== 2. Conexión ===================== -->
   <text class="h" x="30" y="392">2 · Conexión (igual para los 4 pasos)</text>
+  <rect x="430" y="373" width="250" height="26" rx="13" fill="#c4620f"/>
+  <text x="555" y="391" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Caso: 1M conectado a +24 V (L+)</text>
 
   <!-- Panel A: Mando 24 V -->
   <rect class="panel" x="30" y="405" width="360" height="390" rx="10"/>
@@ -245,7 +247,7 @@
   <!-- Panel C: Señal al PLC -->
   <rect class="panel" x="810" y="405" width="360" height="390" rx="10"/>
   <text x="828" y="430" fill="#0b6e6e" class="pt">C · Señal al PLC</text>
-  <text class="s" x="958" y="430">(caso 1M en L+, encoder NPN)</text>
+  <text class="s" x="958" y="430">(1M a +24 V)</text>
   <rect x="830" y="442" width="320" height="40" rx="4" fill="#e4e9ee" stroke="#1d3557" stroke-width="1.4"/>
   <g font-size="10" font-weight="700" fill="#1d3557" text-anchor="middle">
     <text x="860" y="457">1M</text><text x="920" y="457">I1.2</text><text x="980" y="457">I1.3</text><text x="1040" y="457">I1.4</text><text x="1100" y="457">I1.5</text>
@@ -285,8 +287,8 @@
   <text class="sc" x="1010" y="708">M (0 V) de la CPU</text>
   <text class="sc" x="1010" y="724">auxiliares 13-14 (NA) de K1…K4</text>
   <rect x="826" y="738" width="328" height="46" rx="6" fill="#fff4e8" stroke="#e07a1f" stroke-width="1.2"/>
-  <text class="s" x="838" y="757">Si 1M está en M (0 V): el contacto va de L+ a</text>
-  <text class="s" x="838" y="774">la entrada, igual que el pulsador de Marcha (I0.4).</text>
+  <text class="s" x="838" y="757">El contacto lleva la entrada a 0 V (como Marcha).</text>
+  <text class="s" x="838" y="774">Así funciona también el encoder NPN en I0.0.</text>
 
   <line x1="30" y1="812" x2="1170" y2="812" stroke="#d5dde5" stroke-width="1.5"/>
 
