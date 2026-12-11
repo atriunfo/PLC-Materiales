@@ -1,5 +1,5 @@
 // =====================================================================
-// Bloques de datos globales - Practica 2 MM440
+// Bloques de datos globales - Practica 2 MM440 - Version 2 (con carga)
 // TECNM Campus Culiacan - Laboratorio de Automatizacion
 //
 // Requiere haber generado antes UDT_MM440.udt.
@@ -11,6 +11,10 @@
 // mismos, asi que las llamadas en OB1 y las variables del HMI
 // ("DB_HMI".RPM_Consigna, etc.) siguen siendo validas. Despues: compilar
 // PLC y HMI, y actualizar la seleccion simbolica si TIA lo pide.
+//
+// Version 2: DB_HMI gana Carga_Unidades y DB_IA pasa de 28 a 34 bytes
+// (los cambios vienen de UDT_MM440.udt version 2). Al generar de nuevo,
+// TIA reinicia los valores de estos DB con sus valores de arranque.
 //
 // DB_MM440 NO esta aqui: es el DB de instancia del FB y lo crea TIA al
 // llamar FB_MM440 en OB1.
@@ -55,13 +59,14 @@ END_DATA_BLOCK
 // OPCIONAL - Intercambio con la PC de analisis (IA)
 // Acceso ESTANDAR (no optimizado) para que la PC lea/escriba por
 // direccion fija con PUT/GET (python-snap7). Con OPC UA tambien sirve.
+// Version 2: 34 bytes. PLC_a_PC = bytes 0...15; PC_a_PLC = bytes 16...33.
 // Despues de generar: anotar el numero del DB (Propiedades > General)
 // y comprobar los desplazamientos en la columna Offset.
 // Borrar este bloque de la fuente si no se va a usar.
 // ---------------------------------------------------------------------
 DATA_BLOCK "DB_IA"
 { S7_Optimized_Access := 'FALSE' }
-VERSION : 0.1
+VERSION : 0.2
 NON_RETAIN
    STRUCT
       PLC_a_PC : "UDT_IA_PLC_a_PC";   // PLC escribe cada scan; la PC solo lee

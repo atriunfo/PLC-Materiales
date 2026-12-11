@@ -1,5 +1,5 @@
 // =====================================================================
-// FB_IA_Enlace  -  Version 1.0
+// FB_IA_Enlace  -  Version 1.1 (con carga)
 // TECNM Campus Culiacan - Laboratorio de Automatizacion
 // S7-1214C AC/DC/RLY + MICROMASTER 440 + TP700 Comfort + PC de analisis
 //
@@ -11,7 +11,11 @@
 //      de linea o sin modelo, NO se muestra el ultimo resultado que dejo
 //      escrito la PC (podria ser una anomalia vieja).
 //   3. Copia cada scan las senales del banco a "DB_IA".PLC_a_PC para que
-//      la PC las lea.
+//      la PC las lea, incluida la carga que el operador captura en el
+//      TP700 (0...10 unidades del modulo de resistencias).
+//
+// Version 1.1: entrada Carga_Unidades y salida Carga_Estimada_Mostrada.
+// Requiere UDT_MM440.udt version 2 (DB_IA de 34 bytes).
 //
 // REGLA DE SEGURIDAD: este FB solo informa. Ninguna salida de este FB se
 // conecta a Q0.0, Q0.1, Q0.2, QW112, a FB_MM440 ni a la consigna. Marcha,
@@ -42,6 +46,7 @@
 //                  RPM                 := "DB_MM440".RPM,
 //                  AO_Raw              := "DB_MM440".AO_Raw,
 //                  Corriente_Raw       := 0,    // o "AI_Corriente" %IW66 si se cablea AOUT1
+//                  Carga_Unidades      := "DB_HMI".Carga_Unidades,
 //                  PC_a_PLC            := "DB_IA".PC_a_PLC,
 //                  PLC_a_PC            := "DB_IA".PLC_a_PC);
 //
@@ -59,22 +64,27 @@
 //   IA_Anomalia      Bool  "DB_IA_Enlace".Anomalia_Mostrada    circulo (0 gris, 1 naranja)
 //   IA_RPM_Esperadas Real  "DB_IA_Enlace".RPM_Esperadas_Mostradas  campo de salida
 //   IA_Puntaje       Real  "DB_IA_Enlace".Puntaje_Mostrado     campo de salida
+//   IA_Carga_Estimada Real "DB_IA_Enlace".Carga_Estimada_Mostrada  campo de salida
+//                          (1 decimal; -1 = sin estimacion)
+//   Carga_Unidades   Int   "DB_HMI".Carga_Unidades     campo de ENTRADA/salida,
+//                          limites 0...10; titulo "CARGA (unidades)"
+// En Lista_IA_Codigo agregar: 5 CARGA CAPTURADA NO ACTUA.
 // Rotular "Aviso de IA - no es proteccion".
 // ---------------------------------------------------------------------
 // Lo que debe hacer el programa de la PC:
-//   - Leer DB_IA bytes 0...13 (PLC_a_PC). NUNCA escribir en ellos.
-//   - Escribir DB_IA bytes 14...27 (PC_a_PLC) en UNA sola peticion por
+//   - Leer DB_IA bytes 0...15 (PLC_a_PC). NUNCA escribir en ellos.
+//   - Escribir DB_IA bytes 16...33 (PC_a_PLC) en UNA sola peticion por
 //     ciclo, con Latido ya incrementado. Incrementar Latido solo si el
 //     ciclo de analisis termino bien (si la PC se cuelga, el latido se
 //     detiene y el PLC lo detecta).
 //   - Latido puede dar la vuelta (32767 -> 0): cualquier cambio cuenta.
-//   - No enviar NaN ni infinito en Puntaje ni en RPM_Esperadas.
+//   - No enviar NaN ni infinito en Puntaje, RPM_Esperadas ni Carga_Estimada.
 //   - Poner Modelo_Listo = FALSE mientras el modelo no este cargado o no
 //     tenga datos suficientes.
 // =====================================================================
 FUNCTION_BLOCK "FB_IA_Enlace"
 { S7_Optimized_Access := 'TRUE' }
-VERSION : 1.0
+VERSION : 1.1
    VAR_INPUT
       Inicializar : Bool;   // "FirstScan" de la CPU
       Cmd_Marcha : Bool;   // "DO_Marcha" %Q0.0 (ya calculada por FB_MM440)
@@ -88,6 +98,7 @@ VERSION : 1.0
       RPM : Real;   // "DB_MM440".RPM
       AO_Raw : Int;   // "DB_MM440".AO_Raw
       Corriente_Raw : Int := 0;   // Opcional: AOUT1 del MM440 en %IW66; 0 si no se cablea
+      Carga_Unidades : Int := 0;   // "DB_HMI".Carga_Unidades: captura del operador (0...10)
       PC_a_PLC : "UDT_IA_PC_a_PLC";   // "DB_IA".PC_a_PLC: lo escribe la PC; aqui solo se lee
       Tiempo_Vigilancia : Time := T#3S;   // Sin cambio de Latido durante este tiempo -> fuera de linea
    END_VAR
@@ -100,6 +111,7 @@ VERSION : 1.0
       Puntaje_Mostrado : Real;   // 0.0...1.0; 0.0 si no hay datos validos
       RPM_Esperadas_Mostradas : Real;   // 0.0...2000.0; 0.0 si no hay datos validos
       Tiempo_Sin_Latido : Time;   // Tiempo transcurrido desde el ultimo cambio de Latido
+      Carga_Estimada_Mostrada : Real;   // Unidades que explican las RPM; -1.0 = sin estimacion
    END_VAR
 
    VAR_IN_OUT
@@ -169,12 +181,18 @@ BEGIN
 	    #Codigo_Mostrado := #PC_a_PLC.Codigo_Diagnostico;
 	    #Puntaje_Mostrado := LIMIT(MN := REAL#0.0, IN := #PC_a_PLC.Puntaje, MX := REAL#1.0);
 	    #RPM_Esperadas_Mostradas := LIMIT(MN := REAL#0.0, IN := #PC_a_PLC.RPM_Esperadas, MX := REAL#2000.0);
+	    IF #PC_a_PLC.Carga_Estimada < REAL#0.0 THEN
+	        #Carga_Estimada_Mostrada := -1.0;   // La PC no pudo estimar
+	    ELSE
+	        #Carga_Estimada_Mostrada := LIMIT(MN := REAL#0.0, IN := #PC_a_PLC.Carga_Estimada, MX := REAL#15.0);
+	    END_IF;
 	ELSE
 	    // No mostrar el ultimo resultado que dejo escrito la PC.
 	    #Anomalia_Mostrada := FALSE;
 	    #Codigo_Mostrado := 9;   // Sin datos
 	    #Puntaje_Mostrado := 0.0;
 	    #RPM_Esperadas_Mostradas := 0.0;
+	    #Carga_Estimada_Mostrada := -1.0;
 	END_IF;
 
 	// ---- 3. Copia PLC -> PC (la PC solo lee estos datos) ------------------
@@ -190,5 +208,7 @@ BEGIN
 	#PLC_a_PC.RPM := #RPM;
 	#PLC_a_PC.AO_Raw := #AO_Raw;
 	#PLC_a_PC.Corriente_Raw := #Corriente_Raw;
+	// La captura del HMI ya viene limitada, pero se limita otra vez aqui.
+	#PLC_a_PC.Carga_Unidades := LIMIT(MN := INT#0, IN := #Carga_Unidades, MX := INT#10);
 
 END_FUNCTION_BLOCK

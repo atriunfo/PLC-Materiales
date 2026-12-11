@@ -1,5 +1,5 @@
 // =====================================================================
-// Tipos de datos PLC (UDT) - Practica 2 MM440
+// Tipos de datos PLC (UDT) - Practica 2 MM440 - Version 2 (con carga)
 // TECNM Campus Culiacan - Laboratorio de Automatizacion
 //
 // Importar en TIA Portal ANTES de DB_Globales.db (los DB dependen de
@@ -11,6 +11,11 @@
 // Parte 1: tipos para la practica actual (DB_HMI y DB_Ajustes).
 // Parte 2: tipos opcionales para el intercambio de datos con una PC de
 //          analisis (IA). Si no se usan, se pueden borrar de esta fuente.
+//
+// Version 2: UDT_HMI_Motor agrega Carga_Unidades (captura del operador);
+// UDT_IA_PLC_a_PC agrega Carga_Unidades y UDT_IA_PC_a_PLC agrega
+// Carga_Estimada. DB_IA pasa de 28 a 34 bytes: volver a generar
+// DB_Globales.db, FB_IA_Enlace.scl y usar ia_banco.py version 2.
 //
 // Comentarios sin acentos a proposito (codificacion al importar).
 // Estado: NO compilado en TIA.
@@ -25,12 +30,14 @@
 // de la guia HMI (pag. 4): las variables HMI que apuntan a
 // "DB_HMI".RPM_Consigna, etc. siguen funcionando sin cambios.
 TYPE "UDT_HMI_Motor"
-VERSION : 0.1
+VERSION : 0.2
    STRUCT
       Usar_Referencia_HMI : Bool := FALSE;   // HMI escribe: 0 = potenciometro, 1 = HMI
       RPM_Consigna : Real := 0.0;   // HMI escribe: RPM solicitadas, 0...1750
       RPM_Referencia_Activa : Real := 0.0;   // PLC escribe en OB1, despues de llamar al FB
       Motor_EnMovimiento : Bool := FALSE;   // PLC escribe: RPM > 20 AND RPM_Config_OK
+      Carga_Unidades : Int := 0;   // HMI escribe: unidades de carga conectadas en el modulo
+                                   // de resistencias (0...10; 1 unidad = 1200 ohm = 12 W a 120 V)
    END_STRUCT;
 
 END_TYPE
@@ -53,12 +60,12 @@ END_TYPE
 // una PC pueda leer/escribir por direccion fija (p. ej. python-snap7).
 // Desplazamientos dentro de DB_IA (verificar en la columna Offset del
 // editor del DB despues de compilar):
-//   PLC_a_PC  byte 0.0 ... 13      PC_a_PLC  byte 14 ... 27
+//   PLC_a_PC  byte 0.0 ... 15      PC_a_PLC  byte 16 ... 33   (34 bytes)
 // ---------------------------------------------------------------------
 
 // Datos que el PLC copia cada scan. La PC SOLO los lee.
 TYPE "UDT_IA_PLC_a_PC"
-VERSION : 0.1
+VERSION : 0.2
    STRUCT
       Cmd_Marcha : Bool;   // 0.0  copia de DO_Marcha %Q0.0
       Cmd_Giro : Bool;   // 0.1  copia de DO_Giro %Q0.1
@@ -72,6 +79,7 @@ VERSION : 0.1
       RPM : Real;   // 6    "DB_MM440".RPM
       AO_Raw : Int;   // 10   "DB_MM440".AO_Raw
       Corriente_Raw : Int;   // 12   opcional: AOUT1 del MM440 -> %IW66 (0 si no se cablea)
+      Carga_Unidades : Int;   // 14   unidades capturadas en el TP700 (0...10)
    END_STRUCT;
 
 END_TYPE
@@ -80,15 +88,18 @@ END_TYPE
 // Resultados que escribe la PC. El PLC SOLO los muestra en el HMI:
 // nunca intervienen en Marcha, Paro, Reset ni en la consigna.
 TYPE "UDT_IA_PC_a_PLC"
-VERSION : 0.1
+VERSION : 0.2
    STRUCT
-      Latido : Int;   // 14   la PC lo incrementa en cada ciclo de analisis
-      Anomalia : Bool;   // 16.0 TRUE = comportamiento fuera de lo normal
-      Modelo_Listo : Bool;   // 16.1 TRUE = modelo cargado y con datos validos
-      Puntaje : Real;   // 18   0.0 normal ... 1.0 muy anomalo
-      RPM_Esperadas : Real;   // 22   RPM que el modelo espera para la consigna actual
-      Codigo_Diagnostico : Int;   // 26   0 normal, 1 RPM bajas, 2 RPM cero con marcha,
-                                  //      3 RPM altas, 4 corriente alta, 9 sin datos
+      Latido : Int;   // 16   la PC lo incrementa en cada ciclo de analisis
+      Anomalia : Bool;   // 18.0 TRUE = comportamiento fuera de lo normal
+      Modelo_Listo : Bool;   // 18.1 TRUE = modelo cargado y con datos validos
+      Puntaje : Real;   // 20   0.0 normal ... 1.0 muy anomalo
+      RPM_Esperadas : Real;   // 24   RPM que el modelo espera para la consigna y la carga actuales
+      Codigo_Diagnostico : Int;   // 28   0 normal, 1 RPM bajas, 2 RPM cero con marcha,
+                                  //      3 RPM altas, 4 corriente alta,
+                                  //      5 carga capturada no actua, 9 sin datos
+      Carga_Estimada : Real;   // 30   unidades de carga que explican las RPM medidas;
+                               //      -1.0 = sin estimacion
    END_STRUCT;
 
 END_TYPE
